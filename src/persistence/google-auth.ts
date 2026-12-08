@@ -1,7 +1,7 @@
 import { ResultAsync, errAsync, okAsync } from 'neverthrow'
 
 import { storage } from '@/copy'
-import { DRIVE_SCOPE, googleClientId, tokenServiceUrl } from '@/premium/config'
+import { DRIVE_SCOPE, GOOGLE_SCOPE, googleClientId, tokenServiceUrl } from '@/premium/config'
 
 import { PersistenceError } from './port'
 
@@ -54,6 +54,11 @@ export type GoogleAuth = {
   // resume is whatever the caller wants back once a browser sign-in has finished, read
   // off the finished record afterwards: see takeFinishedSignIn.
   requestToken: (options?: { resume?: string }) => ResultAsync<AccessToken, PersistenceError>
+  // The Google account signed in to here, as Google named it: the one kept from the last
+  // sign-in, or a new sign-in when there is none. Needs no access to Drive, so it answers
+  // for a teacher who has signed in but whose key the shop has not yet accepted, which is
+  // every teacher in the middle of redeeming one. resume is as for requestToken.
+  account: (options?: { resume?: string }) => ResultAsync<SignedInAccount, PersistenceError>
   // Drops the access token, so the next ask refreshes rather than handing back the one
   // Google has just refused. The refresh token stays: if Google has withdrawn the grant,
   // the refresh says so and is what throws the refresh token away.
@@ -72,6 +77,25 @@ export type HeldRefreshToken = {
   read: () => Promise<string | undefined>
   write: (token: string) => Promise<void>
   clear: () => Promise<void>
+}
+
+// The Google account a sign-in was for: Google's own id for it, and the address to show.
+export type SignedInAccount = { sub: string; email: string }
+
+// Where the account from the last sign-in is kept, beside the refresh token.
+export type HeldAccount = {
+  read: () => Promise<SignedInAccount | undefined>
+  write: (account: SignedInAccount) => Promise<void>
+  clear: () => Promise<void>
+}
+
+// A kept account, read back: anything that is not one is nothing.
+export function readAccount(raw: unknown): SignedInAccount | undefined {
+  if (raw === null || typeof raw !== 'object') return undefined
+  const { sub, email } = raw as Record<string, unknown>
+  return typeof sub === 'string' && sub !== '' && typeof email === 'string'
+    ? { sub, email }
+    : undefined
 }
 
 // What a sign-in needs to take the teacher to Google and bring back what Google said.
@@ -116,6 +140,7 @@ export type GoogleAuthDeps = {
   tokenServiceUrl?: string
   clock?: () => number
   held?: HeldRefreshToken
+  account?: HeldAccount
   send?: SendExchange
   authorize?: (ask: AuthorizeAsk) => Promise<AuthorizeAnswer>
   // How a browser leaves for Google. Tests only; the default sets the page's address.
@@ -136,12 +161,15 @@ export const EXPIRY_MARGIN_MS = 5 * 60_000
 // bounds it is the scope: drive.file reaches only the files this app made, and a teacher
 // who shares a computer signs out, which clears it.
 //
-// One per scope. Reaching Drive and knowing which account this is are asked for
-// separately, and one key for both let each overwrite the other's token.
+// One per scope, for any other grant; Drive and the account are one grant now.
 const REFRESH_KEY = 'greatbook-google-refresh'
 
 export function refreshTokensIn(scope: string): HeldRefreshToken {
-  const key = scope === DRIVE_SCOPE ? REFRESH_KEY : `${REFRESH_KEY} ${scope}`
+  // Drive alone, from before the account was asked for, and Drive with the account share one
+  // place: the grant that replaced the first is the same sign-in, and a teacher who has
+  // one must not be asked for the other.
+  const key =
+    scope === DRIVE_SCOPE || scope === GOOGLE_SCOPE ? REFRESH_KEY : `${REFRESH_KEY} ${scope}`
   return {
     read: () => {
       try {
@@ -158,6 +186,38 @@ export function refreshTokensIn(scope: string): HeldRefreshToken {
         localStorage.setItem(key, token)
       } catch {
         // Not being able to keep it costs the teacher one sign-in on the next launch.
+      }
+      return Promise.resolve()
+    },
+    clear: () => {
+      try {
+        localStorage.removeItem(key)
+      } catch {
+        // Already gone, or never there.
+      }
+      return Promise.resolve()
+    },
+  }
+}
+
+// Where a browser keeps the account the refresh token beside it was granted for.
+export function accountsIn(scope: string): HeldAccount {
+  const key = `${scope === DRIVE_SCOPE || scope === GOOGLE_SCOPE ? REFRESH_KEY : `${REFRESH_KEY} ${scope}`} account`
+  return {
+    read: () => {
+      try {
+        const found = localStorage.getItem(key)
+        return Promise.resolve(found === null ? undefined : readAccount(JSON.parse(found)))
+      } catch {
+        return Promise.resolve(undefined)
+      }
+    },
+    write: (account) => {
+      try {
+        localStorage.setItem(key, JSON.stringify(account))
+      } catch {
+        // Not being able to keep it costs the teacher one sign-in when they next redeem a
+        // key; nothing else reads it.
       }
       return Promise.resolve()
     },
@@ -278,12 +338,30 @@ type TokenAnswer = {
   access_token?: string
   expires_in?: number
   refresh_token?: string
+  id_token?: string
   error?: string
   error_description?: string
 }
 
 function asAnswer(raw: unknown): TokenAnswer {
   return raw !== null && typeof raw === 'object' ? raw : {}
+}
+
+// The account an answer was granted for, from the id_token Google sends with the openid
+// scope. Read rather than verified: it came from the token service, which had it from
+// Google, and nothing is decided here on the strength of it -- the shop and the token
+// service check the account again for themselves.
+export function accountFrom(answer: { id_token?: unknown }): SignedInAccount | undefined {
+  const token = answer.id_token
+  if (typeof token !== 'string') return undefined
+  const payload = token.split('.')[1]
+  if (payload === undefined) return undefined
+  try {
+    const text = atob(payload.replace(/-/g, '+').replace(/_/g, '/'))
+    return readAccount(JSON.parse(text))
+  } catch {
+    return undefined
+  }
 }
 
 const refused = (what: string): PersistenceError =>
@@ -344,6 +422,9 @@ function redeem(
   expected: { state: string; verifier: string; redirectUri: string },
   clientId: string,
   send: SendExchange,
+  // The license this computer holds, if any, so the token service can hand back access to
+  // Drive with the sign-in rather than at the first refresh after it.
+  licenseFields: Record<string, string> = {},
 ): ResultAsync<TokenAnswer, PersistenceError> {
   // What went wrong first, before anything is checked, because Google echoes the state
   // on an error too and "could not be confirmed" would send a teacher who pressed Cancel
@@ -367,6 +448,7 @@ function redeem(
         code_verifier: expected.verifier,
         grant_type: 'authorization_code',
         redirect_uri: expected.redirectUri,
+        ...licenseFields,
       }),
     ),
     wentWrong(storage.signIn.unreachableToFinish),
@@ -398,9 +480,10 @@ function browserAuthorize(navigate: (url: string) => void) {
 export function createGoogleAuth(deps: GoogleAuthDeps = {}): GoogleAuth {
   const clientId = deps.clientId ?? googleClientId()
   const serviceUrl = deps.tokenServiceUrl ?? tokenServiceUrl()
-  const scope = deps.scope ?? DRIVE_SCOPE
+  const scope = deps.scope ?? GOOGLE_SCOPE
   const now = deps.clock ?? (() => Date.now())
   const held = deps.held ?? refreshTokensIn(scope)
+  const heldAccount = deps.account ?? accountsIn(scope)
   const send: SendExchange =
     deps.send ?? ((body) => exchangeThrough(globalThis.fetch.bind(globalThis), serviceUrl)(body))
   const authorize =
@@ -419,46 +502,73 @@ export function createGoogleAuth(deps: GoogleAuthDeps = {}): GoogleAuth {
   // Refusals that came from the license rather than from Google, which a fresh sign-in
   // would not fix and so must not lead to one.
   const licenseRefusals = new WeakSet<PersistenceError>()
-
-  const keep = (answer: TokenAnswer): ResultAsync<AccessToken, PersistenceError> => {
-    if (typeof answer.access_token !== 'string') {
-      return errAsync(
-        refused(answer.error_description ?? answer.error ?? storage.signIn.didNotSignIn),
-      )
-    }
-    const fresh: AccessToken = {
-      value: answer.access_token,
-      expiresAt: now() + (answer.expires_in ?? 3600) * 1000,
-    }
-    token = fresh
-    // Only when Google sent one. A refresh answers with a token and no new refresh
-    // token, and writing undefined over the one we have would mean signing in again on
-    // the next launch for no reason.
-    if (typeof answer.refresh_token === 'string' && answer.refresh_token !== '') {
-      return ResultAsync.fromSafePromise(held.write(answer.refresh_token)).map(() => fresh)
-    }
-    return okAsync(fresh)
+  const licenseRefusal = (): PersistenceError => {
+    const refusal = refused(storage.drive.keyNotAccepted)
+    licenseRefusals.add(refusal)
+    return refusal
   }
+
+  // The license this computer holds, as the fields every request to the token service
+  // carries, so it can ask the shop about it before handing back access to Drive.
+  const licenseFields = (): Record<string, string> => {
+    const proof = license()
+    if (proof === undefined) return {}
+    return {
+      license_key: proof.key,
+      activation_id: proof.activationId,
+      ...(proof.googleSub === undefined ? {} : { google_sub: proof.googleSub }),
+    }
+  }
+
+  // What a sign-in or a refresh handed back that is worth keeping: the refresh token, and
+  // the account Google named. Only what Google sent: a refresh answers with no new
+  // refresh token, and writing undefined over the one we have would mean signing in again
+  // on the next launch for no reason.
+  const record = (answer: TokenAnswer): ResultAsync<SignedInAccount | undefined, never> => {
+    const account = accountFrom(answer)
+    return ResultAsync.fromSafePromise(
+      (async () => {
+        if (typeof answer.refresh_token === 'string' && answer.refresh_token !== '') {
+          await held.write(answer.refresh_token)
+        }
+        if (account !== undefined) await heldAccount.write(account)
+        return account
+      })(),
+    )
+  }
+
+  const keep = (answer: TokenAnswer): ResultAsync<AccessToken, PersistenceError> =>
+    record(answer).andThen(() => {
+      if (typeof answer.access_token !== 'string') {
+        // Signed in, and the token service held Drive back because the shop did not
+        // accept this computer's key. The sign-in is kept; Drive waits on the key.
+        if (answer.error === undefined && typeof answer.refresh_token === 'string') {
+          return errAsync(licenseRefusal())
+        }
+        return errAsync(
+          refused(answer.error_description ?? answer.error ?? storage.signIn.didNotSignIn),
+        )
+      }
+      const fresh: AccessToken = {
+        value: answer.access_token,
+        expiresAt: now() + (answer.expires_in ?? 3600) * 1000,
+      }
+      token = fresh
+      return okAsync(fresh)
+    })
 
   // A token from the refresh token, which asks the teacher nothing and shows them
   // nothing.
   const fromHeld = (): ResultAsync<AccessToken, PersistenceError> =>
     ResultAsync.fromSafePromise(held.read()).andThen((refreshToken) => {
       if (refreshToken === undefined) return errAsync(refused(storage.signIn.toKeepACopy))
-      const proof = license()
       return ResultAsync.fromPromise(
         send(
           new URLSearchParams({
             client_id: clientId,
             grant_type: 'refresh_token',
             refresh_token: refreshToken,
-            ...(proof === undefined
-              ? {}
-              : {
-                  license_key: proof.key,
-                  activation_id: proof.activationId,
-                  ...(proof.googleSub === undefined ? {} : { google_sub: proof.googleSub }),
-                }),
+            ...licenseFields(),
           }),
         ),
         wentWrong(storage.signIn.unreachable),
@@ -467,22 +577,61 @@ export function createGoogleAuth(deps: GoogleAuthDeps = {}): GoogleAuth {
         // The shop turned the license down, which is not Google withdrawing the sign-in:
         // the refresh token is kept, so a teacher who sorts out their key in Settings is
         // not also asked to sign in again.
-        if (answer.error === LICENSE_NOT_ACCEPTED) {
-          const refusal = refused(storage.drive.keyNotAccepted)
-          licenseRefusals.add(refusal)
-          return errAsync(refusal)
-        }
+        if (answer.error === LICENSE_NOT_ACCEPTED) return errAsync(licenseRefusal())
         // A refresh token Google will not accept any more, because consent was withdrawn
         // or it has been unused for months. Thrown away, so the next ask is a real
         // sign-in rather than the same refusal again.
         if (typeof answer.access_token !== 'string') {
-          return ResultAsync.fromSafePromise(held.clear()).andThen(() =>
-            errAsync(refused(storage.signIn.againToKeepACopy)),
-          )
+          return ResultAsync.fromSafePromise(
+            Promise.all([held.clear(), heldAccount.clear()]),
+          ).andThen(() => errAsync(refused(storage.signIn.againToKeepACopy)))
         }
         return keep(answer)
       })
     })
+
+  // Google's own sign-in, and what came back from it. In a browser the page leaves for
+  // Google and this never settles; the sign-in finishes in finishBrowserSignIn.
+  const signIn = (options: { resume?: string }): ResultAsync<TokenAnswer, PersistenceError> =>
+    ResultAsync.fromPromise(
+      (async () => {
+        const verifier = randomText(48)
+        const state = randomText(16)
+        const challenge = await challengeFor(verifier)
+        const answer = await authorize({
+          verifier,
+          state,
+          scope,
+          ...(options.resume === undefined ? {} : { resume: options.resume }),
+          urlFor: (redirectUri) =>
+            `${AUTHORIZE}?${new URLSearchParams({
+              client_id: clientId,
+              redirect_uri: redirectUri,
+              response_type: 'code',
+              scope,
+              code_challenge: challenge,
+              code_challenge_method: 'S256',
+              state,
+              // Asks for a refresh token, and asks Google to show the consent screen
+              // once so that it issues one. Without both, Google answers with an access
+              // token alone and the teacher signs in on every launch.
+              //
+              // select_account alongside it, so that a teacher who signed out to change
+              // accounts is asked which one. Costing nothing the rest of the time: this
+              // runs only when there is no refresh token kept, which is a first sign-in
+              // or the one straight after a sign-out.
+              access_type: 'offline',
+              prompt: 'consent select_account',
+            }).toString()}`,
+        })
+        return { ...answer, verifier, state }
+      })(),
+      // The desktop shell answers a command it could not carry out by rejecting, so this
+      // is where "the port could not be opened" and "signing in took too long" arrive.
+      wentWrong(storage.signIn.didNotFinish),
+    ).andThen(({ query, redirectUri, verifier, state }) =>
+      redeem(query, { state, verifier, redirectUri }, clientId, send, licenseFields()),
+    )
 
   return {
     available: () => usable,
@@ -502,48 +651,31 @@ export function createGoogleAuth(deps: GoogleAuthDeps = {}): GoogleAuth {
       // sent to Google to say so again. Only when there is nothing to refresh, or Google
       // has stopped accepting it, does this become a real sign-in.
       return fromHeld().orElse((problem) =>
-        licenseRefusals.has(problem)
-          ? errAsync(problem)
-          : ResultAsync.fromPromise(
-              (async () => {
-                const verifier = randomText(48)
-                const state = randomText(16)
-                const challenge = await challengeFor(verifier)
-                const answer = await authorize({
-                  verifier,
-                  state,
-                  scope,
-                  ...(options.resume === undefined ? {} : { resume: options.resume }),
-                  urlFor: (redirectUri) =>
-                    `${AUTHORIZE}?${new URLSearchParams({
-                      client_id: clientId,
-                      redirect_uri: redirectUri,
-                      response_type: 'code',
-                      scope,
-                      code_challenge: challenge,
-                      code_challenge_method: 'S256',
-                      state,
-                      // Asks for a refresh token, and asks Google to show the consent screen
-                      // once so that it issues one. Without both, Google answers with an
-                      // access token alone and the teacher signs in on every launch.
-                      //
-                      // select_account alongside it, so that a teacher who signed out to
-                      // change accounts is asked which one. Costing nothing the rest of the
-                      // time: this runs only when there is no refresh token kept, which is a
-                      // first sign-in or the one straight after a sign-out.
-                      access_type: 'offline',
-                      prompt: 'consent select_account',
-                    }).toString()}`,
-                })
-                return { ...answer, verifier, state }
-              })(),
-              // The desktop shell answers a command it could not carry out by rejecting, so
-              // this is where "the port could not be opened" and "signing in took too long"
-              // arrive.
-              wentWrong(storage.signIn.didNotFinish),
-            ).andThen(({ query, redirectUri, verifier, state }) =>
-              redeem(query, { state, verifier, redirectUri }, clientId, send).andThen(keep),
+        licenseRefusals.has(problem) ? errAsync(problem) : signIn(options).andThen(keep),
+      )
+    },
+
+    account: (options = {}) => {
+      if (!usable) return errAsync(refused(storage.drive.notAvailable))
+
+      // The account already signed in to, without asking Google anything, when this
+      // computer holds both the sign-in and the account it was for. A sign-in from before
+      // the account was asked for has no account kept, and is replaced by one that has.
+      return ResultAsync.fromSafePromise(Promise.all([held.read(), heldAccount.read()])).andThen(
+        ([refreshToken, known]) => {
+          if (refreshToken !== undefined && known !== undefined) return okAsync(known)
+          return signIn(options).andThen((answer) =>
+            record(answer).andThen((account) =>
+              account === undefined
+                ? errAsync(
+                    refused(
+                      answer.error_description ?? answer.error ?? storage.signIn.didNotSignIn,
+                    ),
+                  )
+                : okAsync(account),
             ),
+          )
+        },
       )
     },
 
@@ -553,7 +685,7 @@ export function createGoogleAuth(deps: GoogleAuthDeps = {}): GoogleAuth {
 
     signOut: async () => {
       token = undefined
-      await held.clear()
+      await Promise.all([held.clear(), heldAccount.clear()])
     },
   }
 }
@@ -608,13 +740,20 @@ export function finishBrowserSignIn(
         refused(answer.error_description ?? answer.error ?? storage.signIn.didNotSignIn),
       )
     }
-    return ResultAsync.fromSafePromise(refreshTokensIn(pending.scope).write(refreshToken)).map(
-      () => {
-        writeFinished({
-          scope: pending.scope,
-          ...(pending.resume === undefined ? {} : { resume: pending.resume }),
-        })
-      },
-    )
+    // The account Google named goes beside the refresh token, so the panel that started
+    // this can read it back without asking Google again. An access token the token
+    // service held back is not missed: nothing here uses one.
+    const account = accountFrom(answer)
+    return ResultAsync.fromSafePromise(
+      Promise.all([
+        refreshTokensIn(pending.scope).write(refreshToken),
+        account === undefined ? Promise.resolve() : accountsIn(pending.scope).write(account),
+      ]),
+    ).map(() => {
+      writeFinished({
+        scope: pending.scope,
+        ...(pending.resume === undefined ? {} : { resume: pending.resume }),
+      })
+    })
   })
 }
