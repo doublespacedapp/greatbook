@@ -1,0 +1,265 @@
+@import 'tailwindcss';
+
+/* Design tokens, matching the approved mockups in docs/ux/canvas/src/chrome.mjs:
+   system font, white surfaces, gray hairlines, one blue for controls and selection.
+   Light palette on :root, dark palette under .dark. Components consume these through
+   the @theme mapping below. */
+:root {
+  --background: #f4f4f4;
+  --foreground: #1a1a1a;
+  --card: #ffffff;
+  --card-foreground: #1a1a1a;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a1a;
+  --primary: #0b57d0;
+  --primary-foreground: #ffffff;
+  --secondary: #f0f0f0;
+  --secondary-foreground: #1a1a1a;
+  --muted: #f0f0f0;
+  --muted-foreground: #666666;
+  --accent: #f6f8fc;
+  --accent-foreground: #0b57d0;
+  --destructive: #c5221f;
+  --destructive-foreground: #ffffff;
+  /* Late work is a caution, not an error, so it does not borrow the red that means
+     missing. This is the orange from the benchmark band palette, which already sits
+     between that red and the green for on-track. */
+  --late: #eb6834;
+  --border: #e0e0e0;
+  --input: #bdbdbd;
+  --ring: #0b57d0;
+  --radius: 4px;
+}
+
+.dark {
+  --background: #1a1a1a;
+  --foreground: #ededed;
+  --card: #222222;
+  --card-foreground: #ededed;
+  --popover: #222222;
+  --popover-foreground: #ededed;
+  --primary: #8ab4f8;
+  --primary-foreground: #1a1a1a;
+  --secondary: #2c2c2c;
+  --secondary-foreground: #ededed;
+  --muted: #2c2c2c;
+  --muted-foreground: #a0a0a0;
+  --accent: #26303f;
+  --accent-foreground: #8ab4f8;
+  --destructive: #f28b82;
+  --destructive-foreground: #1a1a1a;
+  --late: #f5a97f;
+  --border: #333333;
+  --input: #4a4a4a;
+  --ring: #8ab4f8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-late: var(--late);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  /* Two corners, not five. A surface is --radius and a control is half of it, and every
+     step maps to one of those two so nothing lands in between.
+
+     The steps used to be a straight countdown from --radius, which at 4px made
+     --radius-sm zero: the dropdown items, the select items and the trend bars that ask
+     for rounded-sm were being drawn square, next to buttons that were not. --radius-xs
+     was never declared at all, so the dialog and sheet close buttons asked for a value
+     that did not exist. Both are named here now, and both round. */
+  --radius-xs: calc(var(--radius) / 2);
+  --radius-sm: calc(var(--radius) / 2);
+  --radius-md: calc(var(--radius) / 2);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  /* Room for a scrollbar inside the boxes that scroll, kept whether or not one is showing.
+     On the platforms that give a scrollbar real width, one appearing used to take that
+     width out of the content beside it: a list jumped left as it grew past the bottom of
+     its box, and back again when a filter shortened it.
+
+     Said for the overflow utilities rather than for every element, because `overflow:
+     hidden` is a scroll container too: on `*` this reserved a gutter inside the app shell
+     and the grids, leaving a bare strip down the right of the window and stopping the top
+     bars short of the edge. */
+  .overflow-y-auto,
+  .overflow-auto,
+  .overflow-y-scroll {
+    scrollbar-gutter: stable;
+  }
+  /* Every size in the interface is relative to this, so one number sets the scale.
+     Teachers read the grid across a classroom desk, so it is larger than a browser
+     default. The grid's own geometry in src/ui/grid/cell.tsx is sized to match. */
+  html {
+    font-size: 20px;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  /* The app fills the window and never scrolls it.
+     Every grid is wider than the screen at some point in the year, and each one already
+     scrolls inside its own box. Without this the page scrolls instead: the whole app
+     slides left, taking the top bar and the class picker off the screen with it, and a
+     sticky column stops being sticky because what it is stuck to has moved as well.
+     Nailing the shell to the window is what keeps that scrolling where it belongs. */
+  #root {
+    height: 100vh;
+    overflow: hidden;
+  }
+}
+
+/* Follow the selected cells across their whole student rows, including the sticky roster,
+   and down their whole columns, heading included. The frame marks the rows, the cells in
+   the columns, and the headings a block covers; see `block` in
+   src/ui/grid/shared/virtual-grid.tsx.
+
+   An overlay rather than a background, so score colors, a heading's own color band, and
+   the ring under the arrows stay visible through it. A cell with its editor open is left
+   out, so what is being typed sits on the card's own color. The heading's drag grip is
+   absolute and z-10, which paints it above the overlay; pointer-events: none keeps hovers
+   and column drops reaching the heading itself. */
+[data-active-row] > :is([role='rowheader'], [role='gridcell']:not([data-editing]))::after,
+[role='gridcell'][data-active-col]:not([data-editing])::after,
+[role='columnheader'][data-active-col]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: color-mix(in oklab, var(--primary) 8%, transparent);
+}
+
+[data-active-row] > [role='rowheader']::after {
+  border-left: 3px solid var(--primary);
+}
+
+[role='columnheader'][data-active-col]::after {
+  border-bottom: 3px solid var(--primary);
+}
+
+/* Where a marked row and a marked column cross, the two faint tints read as one step
+   darker, and the block itself one step darker again so it reads as a block. */
+[data-active-row] > [role='gridcell'][data-active-col]:not([data-editing])::after {
+  background: color-mix(in oklab, var(--primary) 14%, transparent);
+}
+
+[data-active-row] > [role='gridcell'][data-selected]::after {
+  background: color-mix(in oklab, var(--primary) 22%, transparent);
+}
+
+/* The guided tour, moving between one stop and the next.
+
+   The ring and the card are one element each for the whole tour rather than one per stop,
+   so going on is the hole sliding to the next control and the card following it. Without
+   the transition that is a jump; with it, the eye is carried to where the next thing is
+   rather than having to find it. */
+.tour-moves {
+  transition:
+    top 180ms ease,
+    left 180ms ease,
+    width 180ms ease,
+    height 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tour-moves {
+    transition: none;
+  }
+}
+
+/* Printing a report card: only the card itself, on white, one page when it fits.
+
+   What is left off the page is said in the markup, with print:hidden on the thing itself,
+   rather than matched here by what a class name happens to contain. This block used to
+   hide header[class*='border-b'], which took the app's own bar off the page and the report
+   card's heading with it: the printed card carried no student name at all. */
+@media print {
+  /* No page margin, and the margin put on the card instead.
+     Not a preference about whitespace. A browser fills the page margin with its own
+     header and footer -- the url, the date, the page number -- and the one way a page can
+     ask it not to is to leave no margin for them to sit in. A report card that goes home
+     with "localhost:5173" printed across the top is not a document. */
+  @page {
+    margin: 0;
+  }
+  body {
+    background: #fff;
+  }
+  /* The shell and the tour's sample class carry the theme's background, which a browser
+     set to print background graphics puts on the page: light gray, or near black under the
+     dark theme, while the ink above is forced black. */
+  .app-shell,
+  [data-sandbox] {
+    background: #fff;
+  }
+  .print-document {
+    padding: 0.6in;
+  }
+  /* Paper has no window to fill and no scrolling to keep anywhere, so every box between
+     the page and the card goes back to being as tall as what is on it.
+
+     The whole chain, not just the outer two. The app is columns inside columns, each one
+     `flex-1 min-h-0` so that the grid scrolls itself instead of pushing the window about;
+     that is exactly what pins the height to one screen. Undoing it on #root and .app-shell
+     alone left the boxes in between still a screen tall, so a card longer than the window
+     printed its first page and nothing after -- which is most cards.
+
+     Position too, for the sample class: it is the real shell inside a box pinned to the
+     window with `fixed inset-0`, and a fixed box prints the one screenful it covers. */
+  #root,
+  .app-shell,
+  .print-flow {
+    position: static;
+    display: block;
+    flex: none;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    overflow: visible;
+  }
+  /* A subject is one thing to read, so it is not split between two pages unless it is
+     taller than a page on its own. A card that runs over then starts its second sheet on
+     a subject heading rather than halfway down a column of levels. */
+  .print-keep-together {
+    break-inside: avoid;
+  }
+  /* No notice on a printed page, whatever it says.
+     The same argument as the page margin above: a report card that goes home with
+     "localhost:5173" across the top is not a document, and neither is one with a message
+     about another computer across the bottom. Every other notice in the app follows a
+     button a teacher pressed, so it was never on screen while they printed; the one that
+     says work arrived from their other computer is the first that can appear on its own,
+     at any moment, including while the print dialog is already open. Sonner positions
+     these absolutely under print and ships no rule of its own. */
+  [data-sonner-toaster] {
+    display: none !important;
+  }
+  /* Ink is black and the paper is white, whatever the teacher's theme was on screen.
+     A muted gray that reads as secondary on a lit screen prints as barely there. */
+  .print-document {
+    color: #000;
+  }
+  .print-document .text-muted-foreground {
+    color: #333;
+  }
+}

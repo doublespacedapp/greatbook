@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Greatbook screens</title>
+<style>
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1a1a1a; background: #e9e9e9; font-size: 14px; }
+  header { padding: 20px 24px 8px; }
+  h1 { margin: 0 0 4px; font-size: 18px; }
+  header p { margin: 0; color: #555; max-width: 900px; line-height: 1.45; }
+  nav { padding: 0 24px 12px; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; }
+  nav a { color: #0b57d0; text-decoration: none; } nav a:hover { text-decoration: underline; }
+  section { padding: 12px 24px 20px; }
+  h2 { margin: 0 0 2px; font-size: 15px; }
+  section p { margin: 0 0 10px; color: #555; max-width: 900px; line-height: 1.45; }
+  .frame { width: 1366px; height: 768px; transform-origin: top left; }
+  .frame iframe { width: 1366px; height: 768px; border: 1px solid #bdbdbd; background: #fff; display: block; }
+  .fit { height: calc(768px * var(--s)); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Greatbook screens</h1>
+  <p>Sample class on every screen: Room 14, Grade 4, 24 fictional students, Quarter 1 of 2026-27. Every screen is 1366 by 768, the smallest Chromebook display. Screens are scaled to fit this window; open one in its own tab to see it at full size.</p>
+</header>
+<nav><a href="#s0">First run, step 1: how do you teach</a><a href="#s1">First run, step 2: set up your class</a><a href="#s2">First run, step 3: grading periods</a><a href="#s3">Grid, colored by subject, new assignment panel open</a><a href="#s4">Grid, one standard, colored by performance, editing a cell</a><a href="#s5">Calendar, the usual week</a><a href="#s6">Calendar, drawing a block across the week</a><a href="#s7">Calendar, one day</a><a href="#s8">Calendar, the month</a><a href="#s9">Calendar, Show: Plan, the week</a><a href="#s10">Calendar, Show: Plan, one lesson open</a><a href="#s11">Calendar, Show: Plan, one day</a><a href="#s12">Calendar, Show: Plan, the month</a><a href="#s13">Report card, draft</a><a href="#s14">Report card, finalized</a><a href="#s15">Trends, one student compared with the class</a><a href="#s16">Setup: standards, import menu open</a></nav>
+<section id="s0">
+  <h2>First run, step 1: how do you teach <a href="FirstRun1.dc.html" target="_blank" style="font-size: 12px; font-weight: 400; color: #0b57d0; text-decoration: none; margin-left: 8px;">open full size</a></h2>
+  <p>Sets defaults only. Everything is changeable later in Setup.</p>
+  <div class="fit"><div class="frame"><iframe src="FirstRun1.dc.html" title="First run, step 1: how do you teach" loading="lazy"></iframe></div></div>
+</section>
+<section id="s1">
+  <h2>First run, step 2: set up your class <a href="FirstRun2.dc.html" target="_blank" style="font-size: 12px; font-weight: 400; color: #0b57d0; text-decoration: none; margin-left: 8px;">open full size</a></h2>
+  <p>Roster is pasted from a spreadsheet. Both "First Last" and "Last, First" are recognized.</p>
+  <div class="fit"><div class="frame"><iframe src="FirstRun2.dc.html" title="First run, step 2: set up your class" loading="lazy"></iframe></div></div>
+</section>
+<section id="s2">
+  <h2>First run, step 3: grading periods <a href="FirstRun3.dc.html" target="_blank" style="font-size: 12px; font-weight: 400; color: #0b57d0; text-decoration: none; margin-left: 8px;">open full size</a></h2>
+  <p>Four quarters prefilled. Grading defaults are shown so nothing is hidden.</p>
+  <div class="fit"><div class="frame"><iframe src="FirstRun3.dc.html" title="First run, step 3: grading periods" loading="lazy"></iframe></div></div>
+</section>
+<section id="s3">
+  <h2>Grid, colored by subject, new assignment panel open <a href="Main.dc.html" target="_blank" style="font-size: 12px; font-weight: 400; color: #0b57d0; text-decoration: none; margin-left: 8px;">open full size</a></h2>
+  <p>Type a number, Enter moves down, Tab moves right. M, X, L mark missing, excused, late. Missing shows a red M, not only a tint. Late is the corner triangle. Subject color is a stripe and light tint on the header, with the subject emoji and standard codes underneath.</p>
+  <div class="fit"><div class="frame"><iframe src="Main.dc.html" title="Grid, colored by subject, new assignment panel open" loading="lazy"></iframe></div></div>
+</section>
+<section id="s4">
+  <h2>Grid, one standard, colored by performance, editing a cell <a href="GridByPerformance.dc.html" target="_blank" style="font-size: 12px; font-weight: 400; color: #0b57d0; text-decoration: none; margin-left: 8px;">open full size</a></h2>
+  <p>With a standard filter on, the grade column shows the level for that standard. Deleting shows an undo toast instead of a confirmation dialog.</p>
+  <div class="fit"><div class="frame"><iframe src="GridByPerformance.dc.html" title="Grid, one standard, colored by performance, editing a cell" loading="lazy"></iframe></div></div>
+</section>
+<section id="s5">
+  <h2>Calendar, the usual week <a href="CalendarWeek.dc.html" target="_blank" style="font-size: 12px; font-weight: 400; color: #0b57d0; text-decoration: none; margin-left: 8px;">open full size</a></h2>
+  <p>Three tracks in every day: the blue rail on the left is the stretches when no student is out of class, with how long each one is; the wide middle is what the class is doing; the narrow right-hand rail is the students who are pulled out. One speech block names both students rather than stacking two slivers. Hatched blocks are time the class is away, so the teacher has nobody. Tuesday and Thursday differ from the rest because Art and Music land there, and the blue rail differs with them.</p>
+  <div class="fit"><div class="frame"><iframe src="CalendarWeek.dc.html" title="Calendar, the usual week" loading="lazy"></iframe></div></div>
+</section>
+<section id="s6">
+  <h2>Calendar, drawing a block across the week <a href="CalendarDraw.dc.html" target="_blank" style="font-size: 12px; font-weight: 400; color: #0b57d0; text-decoration: none; margin-left: 8px;">open full size</a></h2>
+  <p>Dragging down a column draws a block and dragging across columns draws it on every day at once, which is the difference between building a week in five gestures and in twenty-five. The readout on the drag is what makes it precise enough to trust. Releasing opens the panel with the times already filled in and the cursor in the name, so the drag says when and the typing says what. The day checkboxes are the same thing reached from the keyboard.</p>
+  <div class="fit"><div class="frame"><iframe src="CalendarDraw.dc.html" title="Calendar, drawing a block across the week" loading="lazy"></iframe></div></div>
+</section>
+<section id="s7">
+  <h2>Calendar, one day <a href="CalendarDay.dc.html" target="_blank" style="font-size: 12px; font-weight: 400; color: #0b57d0; text-decoration: none; margin-left: 8px;">open full size</a></h2>
+  <p>The strip under the toolbar is what a teacher wants at 10:35: what is on, what is next, and who is out of class right now. The red line is the time. The right-hand column lists the stretches when all are in class, and underneath, how many minutes of each subject each student is missing this week, which is the number an IEP meeting asks for.</p>
+  <div class="fit"><div class="frame"><iframe src="CalendarDay.dc.html" title="Calendar, one day" loading="lazy"></iframe></div></div>
+</section>
+<section id="s8">
+  <h2>Calendar, the month <a href="CalendarMonth.dc.html" target="_blank" style="font-size: 12px; font-weight: 400; color: #0b57d0; text-decoration: none; margin-left: 8px;">open full size</a></h2>
+  <p>The month is the school calendar. Each date carries a strip of its blocks in subject color, each one as wide a share as it is of the day, so a day that is different is visible without opening it. Dragging across dates selects a run of days and offers No school, which is how winter break is entered in one gesture; the class chooser beside it is how the same break reaches five classes, exactly as an assignment is kept in several classes today.</p>
+  <div class="fit"><div class="frame"><iframe src="CalendarMonth.dc.html" title="Calendar, the month" loading="lazy"></iframe></div></div>
+</section>
+<section id="s9">
+  <h2>Calendar, Show: Plan, the week <a href="PlanWeek.dc.html" target="_blank" style="font-size: 12px; font-weight: 400; color: #0b57d0; text-decoration: none; margin-left: 8px;">open full size</a></h2>
+  <p>Plan is a second way of reading the Calendar rather than a tab of its own, chosen from the Show dropdown beside Day / Week / Month. A labeled dropdown rather than a second segmented switch, because the span and the mode are not the same kind of question and two segmented controls in one bar is the near-miss this project has rejected before. Schedule draws time to scale, so a block is as tall as it is long; Plan draws a table, so a card is as tall as its writing. Anything the class is out of the room for is left out: recess, lunch and the walk to Art stay on the Schedule, and so do the students who are pulled out. The strip across the top of each day is the Calendar’s own day note, not a second field.</p>
+  <div class="fit"><div class="frame"><iframe src="PlanWeek.dc.html" title="Calendar, Show: Plan, the week" loading="lazy"></iframe></div></div>
+</section>
+<section id="s10">
+  <h2>Calendar, Show: Plan, one lesson open <a href="PlanLesson.dc.html" target="_blank" style="font-size: 12px; font-weight: 400; color: #0b57d0; text-decoration: none; margin-left: 8px;">open full size</a></h2>
+  <p>The blue band under the heading is what makes one tab safe for both modes. The Calendar’s block editor changes Math on every Tuesday of the year; this panel changes one Tuesday. Those are opposite scopes over the same box on screen, so the panel says which one it is and offers the other by name rather than letting a teacher find out after they have typed. Objective, activities and homework are three boxes because those are the three a lesson-plan template asks for; standards and assignments sit apart from them because the app can compute with those and cannot compute with prose. Add assignment opens the assignment panel already filled in, due at the next Math.</p>
+  <div class="fit"><div class="frame"><iframe src="PlanLesson.dc.html" title="Calendar, Show: Plan, one lesson open" loading="lazy"></iframe></div></div>
+</section>
+<section id="s11">
+  <h2>Calendar, Show: Plan, one day <a href="PlanDay.dc.html" target="_blank" style="font-size: 12px; font-weight: 400; color: #0b57d0; text-decoration: none; margin-left: 8px;">open full size</a></h2>
+  <p>What a teacher has open while they are teaching it: the writing is not truncated, and the rail answers what the morning asks rather than what the week does. Print for a substitute is this page without the rail.</p>
+  <div class="fit"><div class="frame"><iframe src="PlanDay.dc.html" title="Calendar, Show: Plan, one day" loading="lazy"></iframe></div></div>
+</section>
+<section id="s12">
+  <h2>Calendar, Show: Plan, the month <a href="PlanMonth.dc.html" target="_blank" style="font-size: 12px; font-weight: 400; color: #0b57d0; text-decoration: none; margin-left: 8px;">open full size</a></h2>
+  <p>The mode has to work across all three spans or the Show dropdown is lying. The month answers one question the week cannot: how far ahead the planning actually goes. A date carries its note and the objective of each block, colored by subject, and the days past the 18th say Add a plan because nothing has been written in them yet.</p>
+  <div class="fit"><div class="frame"><iframe src="PlanMonth.dc.html" title="Calendar, Show: Plan, the month" loading="lazy"></iframe></div></div>
+</section>
+<section id="s13">
+  <h2>Report card, draft <a href="ReportCard.dc.html" target="_blank" style="font-size: 12px; font-weight: 400; color: #0b57d0; text-decoration: none; margin-left: 8px;">open full size</a></h2>
+  <p>Arrows step through the class. Levels weight the most recent work on each standard most heavily; clicking a level will show which scores produced it.</p>
+  <div class="fit"><div class="frame"><iframe src="ReportCard.dc.html" title="Report card, draft" loading="lazy"></iframe></div></div>
+</section>
+<section id="s14">
+  <h2>Report card, finalized <a href="ReportCardFinalized.dc.html" target="_blank" style="font-size: 12px; font-weight: 400; color: #0b57d0; text-decoration: none; margin-left: 8px;">open full size</a></h2>
+  <p>Finalize freezes the numbers and text. Reopen unfreezes.</p>
+  <div class="fit"><div class="frame"><iframe src="ReportCardFinalized.dc.html" title="Report card, finalized" loading="lazy"></iframe></div></div>
+</section>
+<section id="s15">
+  <h2>Trends, one student compared with the class <a href="Trends.dc.html" target="_blank" style="font-size: 12px; font-weight: 400; color: #0b57d0; text-decoration: none; margin-left: 8px;">open full size</a></h2>
+  <p>Running level per standard over the quarter, class average in gray, and how the class did on one assignment.</p>
+  <div class="fit"><div class="frame"><iframe src="Trends.dc.html" title="Trends, one student compared with the class" loading="lazy"></iframe></div></div>
+</section>
+<section id="s16">
+  <h2>Setup: standards, import menu open <a href="StandardsEditor.dc.html" target="_blank" style="font-size: 12px; font-weight: 400; color: #0b57d0; text-decoration: none; margin-left: 8px;">open full size</a></h2>
+  <p>Standards are grouped under their parent code. Symbols are emoji. Import accepts a CSV or a CASE file, which is the format Common Core and most state frameworks publish in.</p>
+  <div class="fit"><div class="frame"><iframe src="StandardsEditor.dc.html" title="Setup: standards, import menu open" loading="lazy"></iframe></div></div>
+</section>
+<script>
+  function fit() {
+    var s = Math.min(1, (window.innerWidth - 48) / 1366)
+    document.documentElement.style.setProperty('--s', s)
+    document.querySelectorAll('.frame').forEach(function (f) { f.style.transform = 'scale(' + s + ')' })
+  }
+  fit()
+  window.addEventListener('resize', fit)
+</script>
+</body>
+</html>

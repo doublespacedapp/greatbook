@@ -1,0 +1,18 @@
+name = "greatbook-token-service"
+main = "worker.js"
+compatibility_date = "2026-09-01"
+
+# The two client ids are public, as they are in src/premium/config.ts. The two secrets
+# are not: see readme.md for how they are put in.
+[vars]
+GOOGLE_WEB_CLIENT_ID = "396124150628-b69gu0donpjmbrakvcq7cdcj5r17nr2b.apps.googleusercontent.com"
+GOOGLE_DESKTOP_CLIENT_ID = "396124150628-q4mb1or0s73p5511nhktdhrm0tlt1mjn.apps.googleusercontent.com"
+ALLOWED_ORIGINS = "https://doublespaced.app,http://127.0.0.1:5173,http://tauri.localhost,tauri://localhost"
+
+# The shop a Drive refresh checks a license with: the same public organization id the app
+# builds with (the LICENSE_SHOP_ID repository variable). Empty turns the check off.
+POLAR_ORG_ID = "124a73c0-1ff8-46ca-8278-42ab05191e1a"
+# "true" refuses a Drive refresh without a license the shop still grants. Anything else
+# only logs, which is what it stays at until installs that send their license have
+# reached teachers.
+ENFORCE_LICENSE = "false"

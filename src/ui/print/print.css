@@ -1,0 +1,84 @@
+/* The print sheets: a plain table of a view's whole model, mounted only while the page
+   prints. See print-sheet.tsx for the element these rules are scoped to, and the print
+   block in src/index.css for the page margin, the ink and the chain of boxes between the
+   page and a sheet. */
+@media print {
+  .print-sheet h1 {
+    font-size: 16pt;
+    font-weight: 600;
+    margin: 0;
+  }
+  .print-sheet .print-subtitle {
+    font-size: 10pt;
+    margin: 2pt 0 8pt;
+  }
+  .print-sheet table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 9pt;
+  }
+  .print-sheet th,
+  .print-sheet td {
+    border: 1px solid #999;
+    padding: 2pt 4pt;
+    text-align: left;
+    vertical-align: top;
+  }
+  .print-sheet th {
+    font-weight: 600;
+  }
+  /* A heading cell, or part of one, in the body weight: a row's name, the date under an
+     assignment's title. */
+  .print-sheet .print-plain {
+    font-weight: 400;
+  }
+  /* The short cells on one line each: a name down the side, a figure, the date and the
+     points under a title. The table is laid out to the page width, and left to wrap these
+     broke "Natarajan, Priya" and "61.6% D" over two lines and halved the students a page
+     held. Not the titles themselves: a term of forty columns held to one line would be
+     wider than the page, and Chromium clips a table past the right edge rather than
+     paginating sideways. The Dates and Subject filters are what keep a grid narrow enough
+     today. */
+  .print-sheet tbody th,
+  .print-sheet tbody td[data-numeric],
+  .print-sheet .print-plain {
+    white-space: nowrap;
+  }
+  /* The month: five equal columns, whatever a cell says. Laid out by content, "Quarter 2
+     begins" on one Monday widened the whole column. */
+  .print-sheet .print-month {
+    table-layout: fixed;
+  }
+  /* The headings again at the top of every page a table runs on to. */
+  .print-sheet thead {
+    display: table-header-group;
+  }
+  .print-sheet tr {
+    break-inside: avoid;
+  }
+  /* Figures against the right edge of their column, the way the screen draws them. */
+  .print-sheet [data-numeric] {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .print-sheet tfoot td {
+    font-weight: 600;
+  }
+  .print-sheet ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .print-sheet li {
+    margin: 0;
+    line-height: 1.2;
+  }
+  .print-sheet .print-note {
+    font-style: italic;
+    margin: 0 0 3pt;
+  }
+  .print-sheet .print-key {
+    font-size: 9pt;
+    margin: 6pt 0 0;
+  }
+}

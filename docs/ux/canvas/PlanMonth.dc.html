@@ -1,0 +1,266 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1a1a1a; background: #f4f4f4; font-size: 13px; line-height: 1.4; -webkit-font-smoothing: antialiased; }
+    a { color: #0b57d0; text-decoration: none; } a:hover { text-decoration: underline; }
+    .num { font-variant-numeric: tabular-nums; }
+    .label { font-size: 12px; color: #666666; }
+    
+  </style>
+</helmet>
+<div style="width: 1366px; height: 768px; display: flex; flex-direction: column; overflow: hidden; background: #f4f4f4; position: relative;">
+
+<div style="height: 48px; flex: none; display: flex; align-items: center; padding: 0 16px; gap: 16px; background: #ffffff; border-bottom: 1px solid #e0e0e0;">
+  <span style="font-weight: 600; font-size: 14px;">Greatbook</span>
+  <div style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 6px 0 8px; border-radius: 4px; border: 1px solid #bdbdbd; background: #ffffff; font-size: 13px; white-space: nowrap; "><span style="font-weight: 500;">Room 14 &middot; Grade 4</span><svg width="16" height="16" viewBox="0 0 20 20" style="flex: none; color: #666666;" aria-hidden="true"><path d="M6 8l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div style="display: flex; align-items: center; margin-left: 8px;"><div style="display: flex; align-items: center; height: 48px; padding: 0 2px; margin: 0 10px; box-sizing: border-box; border-bottom: 2px solid transparent; color: #666666; font-weight: 400; font-size: 13px;">Grid</div><div style="display: flex; align-items: center; height: 48px; padding: 0 2px; margin: 0 10px; box-sizing: border-box; border-bottom: 2px solid #0b57d0; color: #1a1a1a; font-weight: 600; font-size: 13px;">Calendar</div><div style="display: flex; align-items: center; height: 48px; padding: 0 2px; margin: 0 10px; box-sizing: border-box; border-bottom: 2px solid transparent; color: #666666; font-weight: 400; font-size: 13px;">Report cards</div><div style="display: flex; align-items: center; height: 48px; padding: 0 2px; margin: 0 10px; box-sizing: border-box; border-bottom: 2px solid transparent; color: #666666; font-weight: 400; font-size: 13px;">Trends</div><div style="display: flex; align-items: center; height: 48px; padding: 0 2px; margin: 0 10px; box-sizing: border-box; border-bottom: 2px solid transparent; color: #666666; font-weight: 400; font-size: 13px;">Setup</div></div>
+  <div style="flex: 1;"></div>
+  <div style="display: flex; align-items: center; gap: 14px; font-size: 13px;">
+    <span style="color: #666666; display: inline-flex; align-items: center; gap: 4px;"><svg width="14" height="14" viewBox="0 0 20 20" style="flex: none; color: currentColor;" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Saved</span>
+    <div style="display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 10px; border-radius: 4px; font-weight: 500; font-size: 13px; white-space: nowrap; background: transparent; color: #0b57d0; border: 1px solid transparent;">Undo</div>
+    <div style="display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 10px; border-radius: 4px; font-weight: 500; font-size: 13px; white-space: nowrap; background: #ffffff; color: #1a1a1a; border: 1px solid #bdbdbd;">Back up</div>
+  </div>
+</div>
+<div style="height: 44px; flex: none; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: #ffffff; border-bottom: 1px solid #e0e0e0;">
+  <div style="display: inline-flex; align-items: center; gap: 6px;">
+    <div style="width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border: 1px solid #bdbdbd; border-radius: 4px; background: #ffffff; color: #666666;"><svg width="16" height="16" viewBox="0 0 20 20" style="flex: none; color: currentColor;" aria-hidden="true"><path d="M12 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <span style="font-size: 13px; font-weight: 600; min-width: 150px; text-align: center;">September 2026</span>
+    <div style="width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border: 1px solid #bdbdbd; border-radius: 4px; background: #ffffff; color: #666666;"><svg width="16" height="16" viewBox="0 0 20 20" style="flex: none; color: currentColor;" aria-hidden="true"><path d="M8 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+  <div style="display: inline-flex; border: 1px solid #bdbdbd; border-radius: 4px; overflow: hidden;"><div style="height: 26px; padding: 0 10px; display: flex; align-items: center; font-size: 13px; background: #ffffff; color: #1a1a1a; border-right: 1px solid #bdbdbd;">Day</div><div style="height: 26px; padding: 0 10px; display: flex; align-items: center; font-size: 13px; background: #ffffff; color: #1a1a1a; border-right: 1px solid #bdbdbd;">Week</div><div style="height: 26px; padding: 0 10px; display: flex; align-items: center; font-size: 13px; background: #1a1a1a; color: #ffffff; border-right: 1px solid #bdbdbd;">Month</div></div>
+  <div style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 6px 0 8px; border-radius: 4px; border: 1px solid #bdbdbd; background: #ffffff; font-size: 13px; white-space: nowrap; "><span style="color: #666666;">Show</span><span style="font-weight: 500;">Plan</span><svg width="16" height="16" viewBox="0 0 20 20" style="flex: none; color: #666666;" aria-hidden="true"><path d="M6 8l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div style="flex: 1;"></div>
+  <div style="display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 10px; border-radius: 4px; font-weight: 500; font-size: 13px; white-space: nowrap; background: #ffffff; color: #1a1a1a; border: 1px solid #bdbdbd;">Print the month</div>
+  <div style="display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 10px; border-radius: 4px; font-weight: 500; font-size: 13px; white-space: nowrap; background: #0b57d0; color: #ffffff; border: 1px solid #0b57d0;">+ Add block</div>
+</div>
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; background: #ffffff;">
+  <div style="display: flex; flex: none;"><div style="flex: 1; min-width: 0; text-align: center; font-size: 11px; font-weight: 600; padding: 5px 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #f0f0f0;">Sunday</div><div style="flex: 1; min-width: 0; text-align: center; font-size: 11px; font-weight: 600; padding: 5px 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #f0f0f0;">Monday</div><div style="flex: 1; min-width: 0; text-align: center; font-size: 11px; font-weight: 600; padding: 5px 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #f0f0f0;">Tuesday</div><div style="flex: 1; min-width: 0; text-align: center; font-size: 11px; font-weight: 600; padding: 5px 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #f0f0f0;">Wednesday</div><div style="flex: 1; min-width: 0; text-align: center; font-size: 11px; font-weight: 600; padding: 5px 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #f0f0f0;">Thursday</div><div style="flex: 1; min-width: 0; text-align: center; font-size: 11px; font-weight: 600; padding: 5px 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #f0f0f0;">Friday</div><div style="flex: 1; min-width: 0; text-align: center; font-size: 11px; font-weight: 600; padding: 5px 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #f0f0f0;">Saturday</div></div>
+  <div style="flex: 1; display: flex; min-height: 0;"><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 3px 5px 4px; box-sizing: border-box; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #f0f0f0; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; gap: 5px;">
+    <span style="font-size: 11px; font-weight: 600; color: #666666;">30</span>
+    
+  </div>
+  
+</div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 3px 5px 4px; box-sizing: border-box; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #f0f0f0; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; gap: 5px;">
+    <span style="font-size: 11px; font-weight: 600; color: #666666;">31</span>
+    
+  </div>
+  
+</div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 3px 5px 4px; box-sizing: border-box; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #ffffff; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; gap: 5px;">
+    <span style="font-size: 11px; font-weight: 600; color: #1a1a1a;">1</span>
+    
+  </div>
+  <div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #2a78d6;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Getting to know the room</span></div><div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #eb6834;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Read-aloud and rules</span></div><div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #1baf7a;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Summer in six words</span></div>
+</div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 3px 5px 4px; box-sizing: border-box; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #ffffff; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; gap: 5px;">
+    <span style="font-size: 11px; font-weight: 600; color: #1a1a1a;">2</span>
+    
+  </div>
+  <div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #2a78d6;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Math routines and number talks</span></div><div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #eb6834;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Choosing a just-right book</span></div><div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #1baf7a;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Writing folders</span></div>
+</div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 3px 5px 4px; box-sizing: border-box; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #ffffff; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; gap: 5px;">
+    <span style="font-size: 11px; font-weight: 600; color: #1a1a1a;">3</span>
+    
+  </div>
+  <div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #2a78d6;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Place value review</span></div><div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #eb6834;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Reading survey</span></div><div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #1baf7a;"></span><span style="overflow: hidden; text-overflow: ellipsis;">A sentence that sounds like you</span></div>
+</div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 3px 5px 4px; box-sizing: border-box; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #ffffff; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; gap: 5px;">
+    <span style="font-size: 11px; font-weight: 600; color: #1a1a1a;">4</span>
+    
+  </div>
+  <div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #2a78d6;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Rounding warm-ups</span></div><div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #eb6834;"></span><span style="overflow: hidden; text-overflow: ellipsis;">First reading log</span></div><div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #1baf7a;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Free write</span></div>
+</div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 3px 5px 4px; box-sizing: border-box; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #f0f0f0; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; gap: 5px;">
+    <span style="font-size: 11px; font-weight: 600; color: #1a1a1a;">5</span>
+    
+  </div>
+  
+</div></div><div style="flex: 1; display: flex; min-height: 0;"><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 3px 5px 4px; box-sizing: border-box; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #f0f0f0; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; gap: 5px;">
+    <span style="font-size: 11px; font-weight: 600; color: #1a1a1a;">6</span>
+    
+  </div>
+  
+</div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 3px 5px 4px; box-sizing: border-box; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #ffffff; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; gap: 5px;">
+    <span style="font-size: 11px; font-weight: 600; color: #1a1a1a;">7</span>
+    
+  </div>
+  <div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #2a78d6;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Place value to 1,000,000</span></div><div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #eb6834;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Ask and answer about a text</span></div><div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #1baf7a;"></span><span style="overflow: hidden; text-overflow: ellipsis;">What makes an opinion</span></div>
+</div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 3px 5px 4px; box-sizing: border-box; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #ffffff; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; gap: 5px;">
+    <span style="font-size: 11px; font-weight: 600; color: #1a1a1a;">8</span>
+    
+  </div>
+  <div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #2a78d6;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Compare numbers to 100,000</span></div><div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #eb6834;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Details that support</span></div><div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #1baf7a;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Reasons and examples</span></div>
+</div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 3px 5px 4px; box-sizing: border-box; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #ffffff; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; gap: 5px;">
+    <span style="font-size: 11px; font-weight: 600; color: #1a1a1a;">9</span>
+    
+  </div>
+  <div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #2a78d6;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Round to any place</span></div><div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #eb6834;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Read ch. 1 aloud</span></div><div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #1baf7a;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Opinion sentence starters</span></div>
+</div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 3px 5px 4px; box-sizing: border-box; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #ffffff; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; gap: 5px;">
+    <span style="font-size: 11px; font-weight: 600; color: #1a1a1a;">10</span>
+    
+  </div>
+  <div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #2a78d6;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Place value check</span></div><div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #eb6834;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Reading log wk 1</span></div><div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #1baf7a;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Pick a topic</span></div>
+</div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 3px 5px 4px; box-sizing: border-box; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #ffffff; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; gap: 5px;">
+    <span style="font-size: 11px; font-weight: 600; color: #1a1a1a;">11</span>
+    
+  </div>
+  <div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #2a78d6;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Add and subtract to 1,000,000</span></div><div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #eb6834;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Ch. 2 and discussion</span></div><div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #1baf7a;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Three reasons</span></div>
+</div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 3px 5px 4px; box-sizing: border-box; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #f0f0f0; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; gap: 5px;">
+    <span style="font-size: 11px; font-weight: 600; color: #1a1a1a;">12</span>
+    
+  </div>
+  
+</div></div><div style="flex: 1; display: flex; min-height: 0;"><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 3px 5px 4px; box-sizing: border-box; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #f0f0f0; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; gap: 5px;">
+    <span style="font-size: 11px; font-weight: 600; color: #1a1a1a;">13</span>
+    
+  </div>
+  
+</div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 3px 5px 4px; box-sizing: border-box; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #ffffff; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; gap: 5px;">
+    <span style="font-size: 11px; font-weight: 600; color: #1a1a1a;">14</span>
+    <span style="font-size: 10px; color: #1a1a1a; background: #f6f8fc; border: 1px solid #e0e0e0; border-radius: 2px; padding: 0 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Fire drill 10:15</span>
+  </div>
+  <div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #2a78d6;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Multiply with the area model</span></div><div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #eb6834;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Support an inference</span></div><div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #1baf7a;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Plan an opinion paragraph</span></div>
+</div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 3px 5px 4px; box-sizing: border-box; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #ffffff; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; gap: 5px;">
+    <span style="font-size: 11px; font-weight: 600; color: #1a1a1a;">15</span>
+    
+  </div>
+  <div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #2a78d6;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Area model with regrouping</span></div><div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #eb6834;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Find the main idea</span></div><div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #1baf7a;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Draft the paragraph</span></div>
+</div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 3px 5px 4px; box-sizing: border-box; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #ffffff; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; gap: 5px;">
+    <span style="font-size: 11px; font-weight: 600; color: #1a1a1a;">16</span>
+    <span style="font-size: 10px; color: #1a1a1a; background: #f6f8fc; border: 1px solid #e0e0e0; border-radius: 2px; padding: 0 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Picture day</span>
+  </div>
+  <div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #2a78d6;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Estimate before you multiply</span></div><div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #eb6834;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Summarize without retelling</span></div><div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #1baf7a;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Revise for fit</span></div>
+</div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 3px 5px 4px; box-sizing: border-box; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #ffffff; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; gap: 5px;">
+    <span style="font-size: 11px; font-weight: 600; color: #1a1a1a;">17</span>
+    
+  </div>
+  <div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #2a78d6;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Word problems</span></div><div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #eb6834;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Main idea, harder passage</span></div><div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #1baf7a;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Final copy</span></div>
+</div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 3px 5px 4px; box-sizing: border-box; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #ffffff; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; gap: 5px;">
+    <span style="font-size: 11px; font-weight: 600; color: #1a1a1a;">18</span>
+    <span style="font-size: 10px; color: #1a1a1a; background: #f6f8fc; border: 1px solid #e0e0e0; border-radius: 2px; padding: 0 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Progress reports</span>
+  </div>
+  <div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #2a78d6;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Show what you know</span></div><div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #eb6834;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Logs and conferences</span></div><div style="display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="width: 5px; height: 5px; border-radius: 50%; flex: none; background: #1baf7a;"></span><span style="overflow: hidden; text-overflow: ellipsis;">Start a narrative</span></div>
+</div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 3px 5px 4px; box-sizing: border-box; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #f0f0f0; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; gap: 5px;">
+    <span style="font-size: 11px; font-weight: 600; color: #1a1a1a;">19</span>
+    
+  </div>
+  
+</div></div><div style="flex: 1; display: flex; min-height: 0;"><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 3px 5px 4px; box-sizing: border-box; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #f0f0f0; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; gap: 5px;">
+    <span style="font-size: 11px; font-weight: 600; color: #1a1a1a;">20</span>
+    
+  </div>
+  
+</div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 3px 5px 4px; box-sizing: border-box; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #ffffff; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; gap: 5px;">
+    <span style="font-size: 11px; font-weight: 600; color: #1a1a1a;">21</span>
+    
+  </div>
+  <div style="font-size: 10.5px; color: #666666;">Add a plan</div>
+</div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 3px 5px 4px; box-sizing: border-box; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #ffffff; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; gap: 5px;">
+    <span style="font-size: 11px; font-weight: 600; color: #1a1a1a;">22</span>
+    
+  </div>
+  <div style="font-size: 10.5px; color: #666666;">Add a plan</div>
+</div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 3px 5px 4px; box-sizing: border-box; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #ffffff; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; gap: 5px;">
+    <span style="font-size: 11px; font-weight: 600; color: #1a1a1a;">23</span>
+    
+  </div>
+  <div style="font-size: 10.5px; color: #666666;">Add a plan</div>
+</div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 3px 5px 4px; box-sizing: border-box; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #ffffff; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; gap: 5px;">
+    <span style="font-size: 11px; font-weight: 600; color: #1a1a1a;">24</span>
+    
+  </div>
+  <div style="font-size: 10.5px; color: #666666;">Add a plan</div>
+</div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 3px 5px 4px; box-sizing: border-box; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #ffffff; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; gap: 5px;">
+    <span style="font-size: 11px; font-weight: 600; color: #1a1a1a;">25</span>
+    
+  </div>
+  <div style="font-size: 10.5px; color: #666666;">Add a plan</div>
+</div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 3px 5px 4px; box-sizing: border-box; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #f0f0f0; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; gap: 5px;">
+    <span style="font-size: 11px; font-weight: 600; color: #1a1a1a;">26</span>
+    
+  </div>
+  
+</div></div><div style="flex: 1; display: flex; min-height: 0;"><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 3px 5px 4px; box-sizing: border-box; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #f0f0f0; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; gap: 5px;">
+    <span style="font-size: 11px; font-weight: 600; color: #1a1a1a;">27</span>
+    
+  </div>
+  
+</div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 3px 5px 4px; box-sizing: border-box; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #ffffff; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; gap: 5px;">
+    <span style="font-size: 11px; font-weight: 600; color: #1a1a1a;">28</span>
+    
+  </div>
+  <div style="font-size: 10.5px; color: #666666;">Add a plan</div>
+</div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 3px 5px 4px; box-sizing: border-box; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #ffffff; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; gap: 5px;">
+    <span style="font-size: 11px; font-weight: 600; color: #1a1a1a;">29</span>
+    
+  </div>
+  <div style="font-size: 10.5px; color: #666666;">Add a plan</div>
+</div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 3px 5px 4px; box-sizing: border-box; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #ffffff; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; gap: 5px;">
+    <span style="font-size: 11px; font-weight: 600; color: #1a1a1a;">30</span>
+    
+  </div>
+  <div style="font-size: 10.5px; color: #666666;">Add a plan</div>
+</div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 3px 5px 4px; box-sizing: border-box; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #f0f0f0; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; gap: 5px;">
+    <span style="font-size: 11px; font-weight: 600; color: #666666;">1</span>
+    
+  </div>
+  
+</div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 3px 5px 4px; box-sizing: border-box; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #f0f0f0; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; gap: 5px;">
+    <span style="font-size: 11px; font-weight: 600; color: #666666;">2</span>
+    
+  </div>
+  
+</div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 3px 5px 4px; box-sizing: border-box; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #f0f0f0; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; gap: 5px;">
+    <span style="font-size: 11px; font-weight: 600; color: #666666;">3</span>
+    
+  </div>
+  
+</div></div>
+</div>
+<div style="height: 26px; flex: none; display: flex; align-items: center; gap: 16px; padding: 0 12px; font-size: 11px; color: #666666; border-top: 1px solid #e0e0e0; background: #ffffff;">
+  <span>A date shows its note and the objective of each block. Planned to the 18th.</span>
+  <div style="flex: 1;"></div>
+  <span>18 school days in September</span>
+</div>
+
+</div>
+</x-dc>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1a1a1a; background: #f4f4f4; font-size: 13px; line-height: 1.4; -webkit-font-smoothing: antialiased; }
+    a { color: #0b57d0; text-decoration: none; } a:hover { text-decoration: underline; }
+    .num { font-variant-numeric: tabular-nums; }
+    .label { font-size: 12px; color: #666666; }
+    
+  </style>
+</helmet>
+<div style="width: 1366px; height: 768px; display: flex; flex-direction: column; overflow: hidden; background: #f4f4f4; position: relative;">
+
+  <div style="height: 48px; flex: none; display: flex; align-items: center; padding: 0 16px; background: #ffffff; border-bottom: 1px solid #e0e0e0;">
+    <span style="font-weight: 600; font-size: 14px;">Greatbook</span>
+  </div>
+  <div style="flex: 1; display: flex; justify-content: center; padding-top: 48px; min-height: 0;">
+    <div style="width: 680px; display: flex; flex-direction: column; gap: 20px; padding: 24px 28px; background: #ffffff; border: 1px solid #e0e0e0; border-radius: 4px; align-self: flex-start;">
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <div class="label">Step 2 of 3</div>
+        <h1 style="margin: 0; font-size: 20px; font-weight: 600;">Set up your class</h1>
+        <p style="margin: 0; font-size: 13px; color: #666666;">Name the class, choose subjects, and add students.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;">
+      <div style="display: flex; flex-direction: column; gap: 4px;"><div class="label">Class name</div><div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 32px; padding: 0 8px; width: 100%; box-sizing: border-box; border-radius: 4px; border: 1px solid #bdbdbd; background: #ffffff; color: #1a1a1a; font-size: 13px;"><span>Room 14</span></div></div>
+      <div style="display: flex; flex-direction: column; gap: 4px;"><div class="label">Grade level</div><div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 32px; padding: 0 8px; width: 100%; box-sizing: border-box; border-radius: 4px; border: 1px solid #bdbdbd; background: #ffffff; color: #1a1a1a; font-size: 13px;"><span>Grade 4</span><span style="color: #666666;"><svg width="16" height="16" viewBox="0 0 20 20" style="flex: none; color: #666666;" aria-hidden="true"><path d="M6 8l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px;"><div class="label">Subjects</div><div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;"><div style="display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 4px 0 8px; border-radius: 3px; border: 1px solid #bdbdbd; background: #ffffff; font-size: 12px; white-space: nowrap;"><span style="font-size: 13px;">➗</span><span>Math</span><svg width="14" height="14" viewBox="0 0 20 20" style="flex: none; color: #666666;" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div style="display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 4px 0 8px; border-radius: 3px; border: 1px solid #bdbdbd; background: #ffffff; font-size: 12px; white-space: nowrap;"><span style="font-size: 13px;">📖</span><span>Reading</span><svg width="14" height="14" viewBox="0 0 20 20" style="flex: none; color: #666666;" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div style="display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 4px 0 8px; border-radius: 3px; border: 1px solid #bdbdbd; background: #ffffff; font-size: 12px; white-space: nowrap;"><span style="font-size: 13px;">✏️</span><span>Writing</span><svg width="14" height="14" viewBox="0 0 20 20" style="flex: none; color: #666666;" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div style="display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 4px 0 8px; border-radius: 3px; border: 1px solid #bdbdbd; background: #ffffff; font-size: 12px; white-space: nowrap;"><span style="font-size: 13px;">🔬</span><span>Science</span><svg width="14" height="14" viewBox="0 0 20 20" style="flex: none; color: #666666;" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div style="display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 10px; border-radius: 4px; font-weight: 500; font-size: 13px; white-space: nowrap; background: transparent; color: #0b57d0; border: 1px solid transparent;">Add subject</div></div></div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;">
+      <div style="display: flex; flex-direction: column; gap: 4px;"><div class="label">Students</div><div style="height: 200px; padding: 6px 8px; box-sizing: border-box; border-radius: 4px; border: 1px solid #bdbdbd; background: #ffffff; font-size: 13px; line-height: 23px; white-space: pre-line; overflow: hidden;">Avery Chen
+Brooks, Jordan
+Maya Okafor
+Elias Romero
+Priya Natarajan
+Theo Lindqvist
+Sofia Alvarez
+Noah Kim</div><div class="label">Paste a column from a spreadsheet or type one name per line. &quot;Last, First&quot; also works.</div></div>
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <div style="display: flex; justify-content: space-between;"><span class="label">Preview</span><span class="label">24 students</span></div>
+        <div style="height: 200px; padding: 0 8px; box-sizing: border-box; border-radius: 4px; border: 1px solid #e0e0e0; background: #f4f4f4; overflow: hidden;"><div style="display: flex; height: 28px; align-items: center; font-size: 13px; border-bottom: 1px solid #e0e0e0;">Chen, Avery</div><div style="display: flex; height: 28px; align-items: center; font-size: 13px; border-bottom: 1px solid #e0e0e0;">Brooks, Jordan</div><div style="display: flex; height: 28px; align-items: center; font-size: 13px; border-bottom: 1px solid #e0e0e0;">Okafor, Maya</div><div style="display: flex; height: 28px; align-items: center; font-size: 13px; border-bottom: 1px solid #e0e0e0;">Romero, Elias</div><div style="display: flex; height: 28px; align-items: center; font-size: 13px; border-bottom: 1px solid #e0e0e0;">Natarajan, Priya</div><div style="display: flex; height: 28px; align-items: center; font-size: 13px; border-bottom: 1px solid #e0e0e0;">Lindqvist, Theo</div><div style="height: 28px; display: flex; align-items: center; font-size: 12px; color: #666666;">18 more</div></div>
+      </div>
+    </div>
+  </div>
+      <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 16px; border-top: 1px solid #e0e0e0;"><div style="display: inline-flex; align-items: center; justify-content: center; height: 32px; padding: 0 12px; border-radius: 4px; font-weight: 500; font-size: 13px; white-space: nowrap; background: #ffffff; color: #1a1a1a; border: 1px solid #bdbdbd;">Back</div><div style="display: inline-flex; align-items: center; justify-content: center; height: 32px; padding: 0 12px; border-radius: 4px; font-weight: 500; font-size: 13px; white-space: nowrap; background: #0b57d0; color: #ffffff; border: 1px solid #0b57d0;">Next</div></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

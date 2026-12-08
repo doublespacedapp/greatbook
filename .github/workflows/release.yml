@@ -1,0 +1,455 @@
+name: Release
+
+# Builds everything a teacher can download, from the source in this repository, and
+# publishes it as a release here.
+#
+# The installers are built here from the code anyone can read here, which is the point
+# of publishing the source: what a teacher downloads is what this repository holds.
+# Two repositories are involved and they are not interchangeable: this one,
+# doublespacedapp/greatbook, holds the releases, which is why the updater's endpoint
+# names it, and doublespacedapp/website holds the site, which is why the rebuild at the
+# end is asked of that one instead. Sending either to the other fails quietly -- a
+# release nobody can download, or a site that never learns there is one.
+#
+# Three things a teacher can download, and two more the app uses to update itself.
+#
+# The Windows installer, the macOS installer, and greatbook-web.zip, which is the same
+# application built for the browser and is what the site unpacks and serves at
+# /greatbook/app/ for Chromebooks. Alongside those, Greatbook.app.tar.gz and latest.json:
+# the payload an installed macOS copy replaces itself with, and the manifest both
+# platforms read to find out whether there is anything newer. Nobody downloads those two
+# by hand.
+#
+# Neither installer is signed, and that is about SmartScreen and Gatekeeper warning a
+# human who double-clicks a downloaded file: on Windows "More info" then "Run anyway", on
+# macOS System Settings, then Privacy and Security, then Open Anyway.
+#
+# Updating is a separate question with a separate answer. Every updater artifact is signed
+# with this project's own minisign key, and the matching public key is compiled into every
+# copy of the app, so an installed copy will only run an update this project signed. That
+# is why an unsigned app can still update itself safely, and why losing the private key
+# would strand every installed copy for good.
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+# Where a teacher reads about Greatbook, in one place because the release notes below are
+# the only thing here that links to it. The site is GitHub Pages served under this domain,
+# so the address holds whoever is hosting it.
+env:
+  SITE_BASE: https://doublespaced.app/greatbook
+
+jobs:
+  # The browser build, which is both the Chromebook app and what the public site serves.
+  # Cheap enough that it runs on a dispatch too, so a change that breaks it is found
+  # without having to cut a tag to find out.
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+
+      # The shop, which the app reaches only if it is told where it is.
+      #
+      # LICENSE_SHOP_ID is a repository variable rather than a literal, and it is the one
+      # switch that decides whether a release sells anything: unset, there is no offer, no
+      # field to paste a key into, and no code path that reaches the shop, which is what
+      # made every build before the first sale safe to hand to teachers. It is a variable
+      # and not a secret because the organization id is public by design -- it names the
+      # shop, not a buyer -- and a secret would only make it invisible to whoever has to
+      # check it later.
+      #
+      # Failing safe cuts both ways: forget to set it and the build succeeds quietly with
+      # the paid features withheld, while the website goes on advertising them. Before
+      # tagging, check this is set.
+      #
+      # No API base, so the app asks the live shop. Setting it to the sandbox would build
+      # a copy that takes sandbox keys and rejects every real one.
+      - run: pnpm build
+        env:
+          VITE_LICENSE_SHOP_ID: ${{ vars.LICENSE_SHOP_ID }}
+          VITE_LICENSE_BUY_URL: ${{ vars.LICENSE_BUY_URL }}
+
+      # Zipped from inside dist so that unpacking it gives index.html at the top rather
+      # than a dist/ folder to reach through. The site unzips it straight into
+      # greatbook/app/.
+      - name: Pack the web app
+        run: cd dist && zip -qr ../greatbook-web.zip .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: greatbook-web
+          path: greatbook-web.zip
+          if-no-files-found: error
+          # Stored artifacts are billed for every day they are kept, and the default is
+          # ninety. The publish job below reads these within the same run, and what a
+          # teacher downloads is the release, so a few days is all a look at a build needs.
+          retention-days: 3
+
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: nsis
+            rustTargets: x86_64-pc-windows-msvc
+            # Named separately because a cache key may not contain a comma and the
+            # macOS entry below needs two targets.
+            arch: msvc
+            extraArgs: ''
+            bundlePath: |
+              src-tauri/target/release/bundle/nsis/*.exe
+              src-tauri/target/release/bundle/nsis/*.exe.sig
+          # One installer carrying both Mac architectures.
+          #
+          # macos-latest is Apple Silicon, so a build with nothing said about the
+          # target produces an aarch64 installer that will not launch on an Intel Mac
+          # at all: Rosetta translates Intel code for Apple Silicon and not the other
+          # way round. Schools still run a great many Intel Macs, and a teacher whose
+          # district bought laptops in 2019 is exactly who this app is for, so the
+          # installer has to carry both rather than the runner's own.
+          #
+          # Building for both needs both Rust targets present, and puts the bundle
+          # under a target directory named for the pair rather than under release.
+          - os: macos-latest
+            target: dmg,app
+            rustTargets: aarch64-apple-darwin,x86_64-apple-darwin
+            arch: universal
+            extraArgs: --target universal-apple-darwin
+            bundlePath: |
+              src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
+              src-tauri/target/universal-apple-darwin/release/bundle/macos/*.app.tar.gz
+              src-tauri/target/universal-apple-darwin/release/bundle/macos/*.app.tar.gz.sig
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # No version here on purpose: package.json names the pnpm version in
+      # packageManager, and giving both makes this action refuse to choose.
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rustTargets }}
+
+      # Downloaded crates only, and deliberately not the compiled output.
+      #
+      # src-tauri/target used to be cached here as well, which is the slower half of the
+      # build and the tempting thing to keep. It cannot be. Tauri's build script writes
+      # its permission files into the target directory, and a restored cache leaves cargo
+      # thinking that script is up to date while the files it produced are not all there,
+      # so the build fails with "failed to read plugin permissions" on a path inside
+      # target. The first run under a new cache key builds cold and passes; every run
+      # after it restores what that one saved and fails. Both platforms, every time.
+      #
+      # So this keeps only ~/.cargo, which has no generated code in it and cannot go
+      # stale that way. It saves the downloads and not the compile, which costs a few
+      # minutes on a workflow that runs when a version is cut.
+      #
+      # Keyed on Cargo.lock rather than Cargo.toml, because a dependency can change
+      # without Cargo.toml being touched at all.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: ${{ matrix.os }}-cargo-${{ matrix.arch }}-${{ hashFiles('src-tauri/Cargo.lock') }}
+          restore-keys: ${{ matrix.os }}-cargo-${{ matrix.arch }}-
+
+      # Caches the compile, which is the part actions/cache above deliberately does not.
+      #
+      # The Rust build is 810 seconds of a 958 second Windows job -- 85% of the critical
+      # path -- and nothing caches it today. Restoring src-tauri/target is what broke the
+      # build before, for the reason written above, so this takes the other route:
+      # sccache caches individual rustc invocations and replays them into a target
+      # directory that is still built from empty. Build scripts run every time, so
+      # Tauri's permission files are always generated fresh and the staleness that bit us
+      # cannot happen.
+      #
+      # It shares the repository's 10GB Actions cache quota with the ~/.cargo entry above,
+      # so if the two start evicting each other the cargo one is the cheaper loss: it
+      # saves downloads, this saves compilation.
+      - uses: mozilla-actions/sccache-action@v0.0.9
+
+      - run: pnpm install --frozen-lockfile
+
+      # No pnpm check here. The web job runs it, in parallel, and a failing test or type
+      # error is still reported as itself there rather than as a failed bundle -- which
+      # was the whole reason for having it. Running it a third time cost 218 seconds on
+      # the Windows leg, which is the critical path, to answer a question already being
+      # answered. Type errors fail this job anyway: build:desktop runs tsc first.
+
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Signs the updater artifacts. This is the project's own minisign key and has
+          # nothing to do with Authenticode or Gatekeeper: it is what an installed copy
+          # checks before it will run anything it downloaded. With
+          # bundle.createUpdaterArtifacts set, a build without these fails rather than
+          # quietly producing an unsigned artifact no client would take.
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          # The same shop as the web job above, and it has to be repeated here because
+          # this job builds the front end again for the desktop bundle. Set in one job and
+          # not the other is the bad case worth naming: the browser app would sell the
+          # premium version and the installers would behave as though it did not exist.
+          VITE_LICENSE_SHOP_ID: ${{ vars.LICENSE_SHOP_ID }}
+          VITE_LICENSE_BUY_URL: ${{ vars.LICENSE_BUY_URL }}
+          # Routes every rustc call through sccache, and points it at the Actions cache.
+          # Incremental compilation is switched off because sccache cannot cache it; the
+          # release profile has it off already, so this only stops it coming back.
+          RUSTC_WRAPPER: sccache
+          SCCACHE_GHA_ENABLED: 'true'
+          CARGO_INCREMENTAL: '0'
+        with:
+          args: --bundles ${{ matrix.target }} ${{ matrix.extraArgs }}
+
+      # Whether it actually did anything. A cache that silently misses everything looks
+      # exactly like one that is working, apart from the clock, so the hit rate is
+      # printed rather than inferred from the job duration.
+      - name: Cache statistics
+        if: always()
+        run: sccache --show-stats
+
+      # One path per platform rather than both, so a bundle that landed somewhere
+      # unexpected fails the job instead of being quietly missing from the upload.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: greatbook-${{ matrix.os }}
+          path: ${{ matrix.bundlePath }}
+          if-no-files-found: error
+          # Stored artifacts are billed for every day they are kept, and the default is
+          # ninety. The publish job below reads these within the same run, and what a
+          # teacher downloads is the release, so a few days is all a look at a build needs.
+          retention-days: 3
+
+  # The file every installed copy reads to find out whether there is a newer one.
+  #
+  # tauri-action writes this itself when it creates a release, which it does not do here:
+  # it is used purely as a builder, and the release is created by the job below. So the manifest is assembled here from what the builds produced.
+  #
+  # Deliberately not gated on a tag. Everything this job can get wrong -- a signature file
+  # that is not where the glob says, a bundle target that stopped being produced, a
+  # filename that changed shape -- is exactly what a dispatch run is for finding out, and
+  # the first tag is the worst possible place to discover it. On a dispatch the URLs
+  # point at a release that does not exist yet, which is fine: what is being proved is
+  # that the files were found and the manifest is well formed.
+  manifest:
+    needs: [desktop]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - run: ls -l artifacts
+
+      # download-artifact keeps each upload's own directory structure, and the macOS
+      # upload has one. Its three globs span dmg/ and macos/, so upload-artifact rooted
+      # that artifact at their common ancestor and the files arrive under artifacts/dmg/
+      # and artifacts/macos/ rather than beside the others. The Windows upload globs one
+      # directory and lands flat, which is why this is easy to miss.
+      #
+      # Everything downstream -- the globs below, and `gh release create artifacts/*` --
+      # wants one flat directory, so it is made one here rather than in each of them.
+      - name: Flatten the artifacts
+        run: |
+          find artifacts -mindepth 2 -type f -exec mv -f -t artifacts {} +
+          find artifacts -mindepth 1 -type d -empty -delete
+          ls -l artifacts
+
+      - name: Build the updater manifest
+        env:
+          REF_NAME: ${{ github.ref_name }}
+          IS_TAG: ${{ startsWith(github.ref, 'refs/tags/v') }}
+        run: |
+          set -euo pipefail
+
+          # package.json is the version that matters, because the test suite has already
+          # held tauri.conf.json and Cargo.toml to it. On a tag the tag has to agree as
+          # well: a tag ahead of the tree would name a version whose files were built
+          # under the old one, so the manifest would offer a download that answers 404 --
+          # silently, to every installed copy.
+          version="$(node -p "require('./package.json').version")"
+          if [ "$IS_TAG" = "true" ] && [ "$REF_NAME" != "v$version" ]; then
+            echo "tag $REF_NAME does not match package.json version $version"
+            exit 1
+          fi
+
+          base="https://github.com/doublespacedapp/greatbook/releases/download/v${version}"
+
+          # Exactly one of each. A glob that matches nothing, or two things, means a build
+          # produced something unexpected, and a manifest built on a guess is worse than
+          # a job that failed.
+          shopt -s nullglob
+          win=( artifacts/*_x64-setup.exe )
+          mac=( artifacts/*.app.tar.gz )
+          [ "${#win[@]}" -eq 1 ] || { echo "expected one Windows installer, found ${#win[@]}"; exit 1; }
+          [ "${#mac[@]}" -eq 1 ] || { echo "expected one macOS update tarball, found ${#mac[@]}"; exit 1; }
+          [ -f "${win[0]}.sig" ] || { echo "the Windows installer was not signed"; exit 1; }
+          [ -f "${mac[0]}.sig" ] || { echo "the macOS tarball was not signed"; exit 1; }
+
+          # All three macOS keys, pointing at the same universal build and the same
+          # signature. One universal binary genuinely satisfies all three, and emitting
+          # them all means it does not matter which one a given client looks up first --
+          # getting that wrong would mean macOS updates that silently never appear.
+          #
+          # jq --arg rather than a heredoc, so the base64 signatures reach the file
+          # exactly as they were written rather than as the shell would like them.
+          jq -n \
+            --arg version  "$version" \
+            --arg notes    "Greatbook $version. The release page says what changed." \
+            --arg pub_date "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            --arg win_sig  "$(cat "${win[0]}.sig")" \
+            --arg win_url  "$base/$(basename "${win[0]}")" \
+            --arg mac_sig  "$(cat "${mac[0]}.sig")" \
+            --arg mac_url  "$base/$(basename "${mac[0]}")" \
+            '{
+               version: $version,
+               notes: $notes,
+               pub_date: $pub_date,
+               platforms: {
+                 "windows-x86_64":   { signature: $win_sig, url: $win_url },
+                 "darwin-universal": { signature: $mac_sig, url: $mac_url },
+                 "darwin-aarch64":   { signature: $mac_sig, url: $mac_url },
+                 "darwin-x86_64":    { signature: $mac_sig, url: $mac_url }
+               }
+             }' > latest.json
+
+          cat latest.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: greatbook-manifest
+          path: latest.json
+          if-no-files-found: error
+          # Stored artifacts are billed for every day they are kept, and the default is
+          # ninety. The publish job below reads these within the same run, and what a
+          # teacher downloads is the release, so a few days is all a look at a build needs.
+          retention-days: 3
+
+  # Everything above lands here, and here is where it leaves this repository.
+  #
+  # Only on a tag: a dispatch is for finding out whether the build still works, and
+  # publishing a release nobody asked for is not part of finding that out.
+  publish:
+    needs: [web, desktop, manifest]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    # Creating the release is the only write, and it is to this repository.
+    permissions:
+      contents: write
+    steps:
+      # merge-multiple flattens the uploads into one directory, which is the shape the
+      # release command wants: a list of files, with no per-platform folder around each
+      # one. latest.json arrives here the same way, from the manifest job.
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - run: ls -l artifacts
+
+      # download-artifact keeps each upload's own directory structure, and the macOS
+      # upload has one. Its three globs span dmg/ and macos/, so upload-artifact rooted
+      # that artifact at their common ancestor and the files arrive under artifacts/dmg/
+      # and artifacts/macos/ rather than beside the others. The Windows upload globs one
+      # directory and lands flat, which is why this is easy to miss.
+      #
+      # Everything downstream -- the globs below, and `gh release create artifacts/*` --
+      # wants one flat directory, so it is made one here rather than in each of them.
+      - name: Flatten the artifacts
+        run: |
+          find artifacts -mindepth 2 -type f -exec mv -f -t artifacts {} +
+          find artifacts -mindepth 1 -type d -empty -delete
+          ls -l artifacts
+
+      # The signatures are inside latest.json by now, and a teacher reading a download
+      # page has no use for a .sig beside the installer.
+      - name: Drop the loose signatures
+        run: rm -f artifacts/*.sig
+
+      # Notes kept in a file rather than inline, so the markdown in them is markdown and
+      # not something the shell has an opinion about.
+      - name: Write the release notes
+        run: |
+          cat > notes.md <<'NOTES'
+          Installers for Windows and macOS are below.
+
+          Both are unsigned, so your computer will warn you the first time.
+          [Installing Greatbook](SITE_BASE_URL/install.html) explains how to get past that.
+
+          On a Chromebook there is nothing to download: open
+          [the web app](SITE_BASE_URL/app/) and choose Install.
+
+          The `greatbook-web.zip` file is the browser build that the site serves, and
+          `Greatbook.app.tar.gz` and `latest.json` are what an installed copy uses to
+          update itself. All three are attached because the machinery needs them, not
+          because anyone needs to download them.
+          NOTES
+
+          # The heredoc stays quoted so that the backticks and brackets above reach the
+          # file as markdown rather than as something the shell tries to run, which is why
+          # the address is put in afterwards rather than interpolated.
+          sed -i "s|SITE_BASE_URL|${SITE_BASE}|g" notes.md
+          cat notes.md
+
+      # The release goes in this repository, so the token Actions provides is enough.
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ github.ref_name }}
+        run: |
+          # A hyphen in the tag means a release candidate. GitHub leaves prereleases out
+          # of /releases/latest, which is the URL the updater reads and the URL the site
+          # builds its download table from, so an rc can be published, and taken by a
+          # test build, without any installed copy or any teacher on the site seeing it.
+          prerelease=''
+          case "$VERSION" in *-*) prerelease='--prerelease' ;; esac
+
+          gh release create "$VERSION" artifacts/* \
+            --repo doublespacedapp/greatbook \
+            --title "Greatbook $VERSION" \
+            --notes-file notes.md \
+            $prerelease
+
+      # Asks the site repository to rebuild, which is what puts this version's files on
+      # the download page and this version's app at /greatbook/app/. The site repository,
+      # not the one the release was just published to: they are two different places and
+      # this is the step where confusing them costs a release that nobody can see.
+      #
+      # Not for a release candidate. The site reads /releases/latest, which a prerelease
+      # is not, so rebuilding would republish the release before it -- work for nothing,
+      # and a deployment that makes it look as though something changed when nothing did.
+      #
+      # Writes to a different repository, so the token Actions provides is no use: it is
+      # scoped to this one. SITE_DISPATCH_TOKEN is a fine-grained personal access token
+      # that can dispatch to doublespacedapp/website and nothing else.
+      - name: Ask the site to rebuild
+        if: ${{ !contains(github.ref_name, '-') }}
+        env:
+          GH_TOKEN: ${{ secrets.SITE_DISPATCH_TOKEN }}
+        run: |
+          gh api repos/doublespacedapp/website/dispatches \
+            -f event_type=release-published

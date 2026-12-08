@@ -1,0 +1,21 @@
+node_modules
+dist
+dev-dist
+coverage
+pnpm-lock.yaml
+docs/ux/canvas/*.dc.html
+docs/ux/canvas/index.html
+
+src-tauri
+
+# The identity package as it was delivered: the drawings, the Figma export they came
+# from, and the specification that measures them. Reformatting any of it would rewrite a
+# document this repository received rather than wrote. brand/readme.md is ours and is not
+# excluded.
+brand/assets
+brand/source
+brand/identity.html
+
+# Local worktrees hold whole copies of this repository, so without this every file
+# is checked once per worktree and one stale copy can fail the whole run.
+.*/worktrees

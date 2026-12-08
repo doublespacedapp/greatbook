@@ -1,0 +1,43 @@
+[package]
+name = "greatbook"
+version = "0.9.99"
+description = "A gradebook for teachers that keeps its data in a file you own"
+edition = "2021"
+rust-version = "1.77.2"
+
+[lib]
+# The desktop shell is a library with a thin binary in front of it, which is what
+# lets the same code be entered from a mobile entry point later without moving it.
+name = "greatbook_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+# The gradebook is a file the teacher chose, so the app needs to read and write a
+# path it is handed and to open the dialogs that hand one over.
+tauri-plugin-fs = "2"
+tauri-plugin-dialog = "2"
+# Requests made from Rust rather than from the window, so that talking to Google is not
+# subject to what Google's servers say about sharing across origins. See lib.rs.
+tauri-plugin-http = "2"
+# Hands an address to the teacher's own browser. Google refuses to sign anyone in inside
+# an application's own window, so this is the only way the desktop app can offer Google
+# Drive at all, and the shop's checkout belongs in a browser for the same sort of reason.
+# A crate rather than a plugin: the window reaches it through one command of ours that
+# refuses anything but http and https, rather than through a plugin's own permission. See
+# src/shell.rs.
+open = "5"
+# Fetching, verifying and installing a new version of the app. The signature it checks is
+# made with this project's own key and has nothing to do with Authenticode or Gatekeeper,
+# which is why an unsigned app can still update itself safely. See src/update/desktop.ts.
+tauri-plugin-updater = "2"
+# Restarting into the version the updater just installed. The only thing it is used for.
+tauri-plugin-process = "2"
+# Not used directly anywhere in this crate. `tauri::generate_context!` expands to code
+# that deserializes the plugin configuration in tauri.conf.json, and that expansion names
+# `::serde_json` at the crate root, so it has to be a direct dependency. Adding the
+# updater's config block is what began requiring it.
+serde_json = "1"

@@ -1,0 +1,127 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1a1a1a; background: #f4f4f4; font-size: 13px; line-height: 1.4; -webkit-font-smoothing: antialiased; }
+    a { color: #0b57d0; text-decoration: none; } a:hover { text-decoration: underline; }
+    .num { font-variant-numeric: tabular-nums; }
+    .label { font-size: 12px; color: #666666; }
+    
+  </style>
+</helmet>
+<div style="width: 1366px; height: 768px; display: flex; flex-direction: column; overflow: hidden; background: #f4f4f4; position: relative;">
+
+<div style="height: 48px; flex: none; display: flex; align-items: center; padding: 0 16px; gap: 16px; background: #ffffff; border-bottom: 1px solid #e0e0e0;">
+  <span style="font-weight: 600; font-size: 14px;">Greatbook</span>
+  <div style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 6px 0 8px; border-radius: 4px; border: 1px solid #bdbdbd; background: #ffffff; font-size: 13px; white-space: nowrap; "><span style="font-weight: 500;">Room 14 &middot; Grade 4</span><svg width="16" height="16" viewBox="0 0 20 20" style="flex: none; color: #666666;" aria-hidden="true"><path d="M6 8l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div style="display: flex; align-items: center; margin-left: 8px;"><div style="display: flex; align-items: center; height: 48px; padding: 0 2px; margin: 0 10px; box-sizing: border-box; border-bottom: 2px solid transparent; color: #666666; font-weight: 400; font-size: 13px;">Grid</div><div style="display: flex; align-items: center; height: 48px; padding: 0 2px; margin: 0 10px; box-sizing: border-box; border-bottom: 2px solid #0b57d0; color: #1a1a1a; font-weight: 600; font-size: 13px;">Calendar</div><div style="display: flex; align-items: center; height: 48px; padding: 0 2px; margin: 0 10px; box-sizing: border-box; border-bottom: 2px solid transparent; color: #666666; font-weight: 400; font-size: 13px;">Report cards</div><div style="display: flex; align-items: center; height: 48px; padding: 0 2px; margin: 0 10px; box-sizing: border-box; border-bottom: 2px solid transparent; color: #666666; font-weight: 400; font-size: 13px;">Trends</div><div style="display: flex; align-items: center; height: 48px; padding: 0 2px; margin: 0 10px; box-sizing: border-box; border-bottom: 2px solid transparent; color: #666666; font-weight: 400; font-size: 13px;">Setup</div></div>
+  <div style="flex: 1;"></div>
+  <div style="display: flex; align-items: center; gap: 14px; font-size: 13px;">
+    <span style="color: #666666; display: inline-flex; align-items: center; gap: 4px;"><svg width="14" height="14" viewBox="0 0 20 20" style="flex: none; color: currentColor;" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Saved</span>
+    <div style="display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 10px; border-radius: 4px; font-weight: 500; font-size: 13px; white-space: nowrap; background: transparent; color: #0b57d0; border: 1px solid transparent;">Undo</div>
+    <div style="display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 10px; border-radius: 4px; font-weight: 500; font-size: 13px; white-space: nowrap; background: #ffffff; color: #1a1a1a; border: 1px solid #bdbdbd;">Back up</div>
+  </div>
+</div>
+<div style="height: 44px; flex: none; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: #ffffff; border-bottom: 1px solid #e0e0e0;">
+  <div style="display: inline-flex; align-items: center; gap: 6px;">
+    <div style="width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border: 1px solid #bdbdbd; border-radius: 4px; background: #ffffff; color: #666666;"><svg width="16" height="16" viewBox="0 0 20 20" style="flex: none; color: currentColor;" aria-hidden="true"><path d="M12 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <span style="font-size: 13px; font-weight: 600; min-width: 150px; text-align: center;">Tuesday, September 15</span>
+    <div style="width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border: 1px solid #bdbdbd; border-radius: 4px; background: #ffffff; color: #666666;"><svg width="16" height="16" viewBox="0 0 20 20" style="flex: none; color: currentColor;" aria-hidden="true"><path d="M8 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+  <div style="display: inline-flex; border: 1px solid #bdbdbd; border-radius: 4px; overflow: hidden;"><div style="height: 26px; padding: 0 10px; display: flex; align-items: center; font-size: 13px; background: #1a1a1a; color: #ffffff; border-right: 1px solid #bdbdbd;">Day</div><div style="height: 26px; padding: 0 10px; display: flex; align-items: center; font-size: 13px; background: #ffffff; color: #1a1a1a; border-right: 1px solid #bdbdbd;">Week</div><div style="height: 26px; padding: 0 10px; display: flex; align-items: center; font-size: 13px; background: #ffffff; color: #1a1a1a; border-right: 1px solid #bdbdbd;">Month</div></div>
+  <div style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 6px 0 8px; border-radius: 4px; border: 1px solid #bdbdbd; background: #ffffff; font-size: 13px; white-space: nowrap; "><span style="color: #666666;">Show</span><span style="font-weight: 500;">Plan</span><svg width="16" height="16" viewBox="0 0 20 20" style="flex: none; color: #666666;" aria-hidden="true"><path d="M6 8l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div style="flex: 1;"></div>
+  <div style="display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 10px; border-radius: 4px; font-weight: 500; font-size: 13px; white-space: nowrap; background: #ffffff; color: #1a1a1a; border: 1px solid #bdbdbd;">Print for a substitute</div>
+  <div style="display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 10px; border-radius: 4px; font-weight: 500; font-size: 13px; white-space: nowrap; background: #0b57d0; color: #ffffff; border: 1px solid #0b57d0;">+ Add block</div>
+</div>
+<div style="flex: 1; min-height: 0; display: flex; background: #ffffff;">
+  <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden;">
+    <div style="flex: none; padding: 7px 14px; border-bottom: 1px solid #e0e0e0;"><div style="flex: none; min-height: 25px; display: flex; align-items: center; padding: 4px 8px; box-sizing: border-box; background: #ffffff; border: 1px solid transparent; border-radius: 4px; font-size: 11.5px; color: #666666;">A note about this day</div></div>
+    <div style="flex: none; display: flex; align-items: center; gap: 10px; padding: 6px 14px; font-size: 12px; color: #666666; border-bottom: 1px solid #e0e0e0;">
+    <span style="width: 52px; font-variant-numeric: tabular-nums;">8:40</span>
+    <span>Homeroom</span></div><div style="flex: none; display: flex; gap: 10px; padding: 10px 14px; border-bottom: 1px solid #e0e0e0;">
+  <div style="width: 52px; flex: none; font-size: 12px; color: #666666; font-variant-numeric: tabular-nums; padding-top: 2px;">9:00</div>
+  <div style="width: 3px; flex: none; background: #2a78d6; border-radius: 2px;"></div>
+  <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px;">
+    <div style="display: flex; align-items: center; gap: 7px;">
+      <span style="font-size: 13px; line-height: 1; flex: none;">➗</span><span style="font-weight: 600; font-size: 13px;">Math</span>
+      <span style="font-size: 11px; color: #666666; font-variant-numeric: tabular-nums;">4.NBT.B.5</span>
+    </div>
+    <div style="font-size: 13px; font-weight: 500;">Area model with a regrouping step</div>
+    <div style="font-size: 12.5px; color: #444; line-height: 1.45;">Go over set A together. Two worked examples.</div>
+    
+    <div style="display: flex; gap: 14px;"><span style="font-size: 11px; color: #c5221f;">Multiplication set A due today</span></div>
+  </div>
+</div><div style="flex: none; display: flex; gap: 10px; padding: 10px 14px; border-bottom: 1px solid #e0e0e0;">
+  <div style="width: 52px; flex: none; font-size: 12px; color: #666666; font-variant-numeric: tabular-nums; padding-top: 2px;">10:20</div>
+  <div style="width: 3px; flex: none; background: #eb6834; border-radius: 2px;"></div>
+  <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px;">
+    <div style="display: flex; align-items: center; gap: 7px;">
+      <span style="font-size: 13px; line-height: 1; flex: none;">📖</span><span style="font-weight: 600; font-size: 13px;">Reading</span>
+      <span style="font-size: 11px; color: #666666; font-variant-numeric: tabular-nums;">RI.4.2</span>
+    </div>
+    <div style="font-size: 13px; font-weight: 500;">Find the main idea of a paragraph</div>
+    <div style="font-size: 12.5px; color: #444; line-height: 1.45;">Short informational passage, partner talk.</div>
+    
+    
+  </div>
+</div><div style="flex: none; display: flex; gap: 10px; padding: 10px 14px; border-bottom: 1px solid #e0e0e0;">
+  <div style="width: 52px; flex: none; font-size: 12px; color: #666666; font-variant-numeric: tabular-nums; padding-top: 2px;">12:05</div>
+  <div style="width: 3px; flex: none; background: #1baf7a; border-radius: 2px;"></div>
+  <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px;">
+    <div style="display: flex; align-items: center; gap: 7px;">
+      <span style="font-size: 13px; line-height: 1; flex: none;">✏️</span><span style="font-weight: 600; font-size: 13px;">Writing</span>
+      <span style="font-size: 11px; color: #666666; font-variant-numeric: tabular-nums;">W.4.1</span>
+    </div>
+    <div style="font-size: 13px; font-weight: 500;">Draft the opinion paragraph</div>
+    <div style="font-size: 12.5px; color: #444; line-height: 1.45;">Twenty minutes of quiet drafting.</div>
+    
+    
+  </div>
+</div><div style="flex: none; display: flex; gap: 10px; padding: 10px 14px; border-bottom: 1px solid #e0e0e0;">
+  <div style="width: 52px; flex: none; font-size: 12px; color: #666666; font-variant-numeric: tabular-nums; padding-top: 2px;">13:30</div>
+  <div style="width: 3px; flex: none; background: #eda100; border-radius: 2px;"></div>
+  <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px;">
+    <div style="display: flex; align-items: center; gap: 7px;">
+      <span style="font-size: 13px; line-height: 1; flex: none;">🔬</span><span style="font-weight: 600; font-size: 13px;">Science</span>
+      <span style="font-size: 11px; color: #666666; font-variant-numeric: tabular-nums;">4-PS3-2</span>
+    </div>
+    <div style="font-size: 13px; font-weight: 500;">Record what the ramps showed</div>
+    <div style="font-size: 12.5px; color: #444; line-height: 1.45;">Finish station sheets. Share two findings.</div>
+    
+    
+  </div>
+</div><div style="flex: none; display: flex; align-items: center; gap: 10px; padding: 6px 14px; font-size: 12px; color: #666666; border-bottom: 1px solid #e0e0e0;">
+    <span style="width: 52px; font-variant-numeric: tabular-nums;">14:20</span>
+    <span>Pack up</span></div>
+  </div>
+  <div style="width: 262px; flex: none; padding: 12px 14px; border-left: 1px solid #bdbdbd; background: #ffffff;">
+    <div style="margin-bottom: 16px;">
+  <div style="font-size: 12px; font-weight: 600; margin-bottom: 6px;">Due today</div>
+  <div style="display: flex; gap: 8px; font-size: 12px; line-height: 1.5;"><span style="color: #666666; flex: none; width: 66px; font-variant-numeric: tabular-nums;">Math</span><span style="flex: 1; min-width: 0;">Multiplication set A<br><span style="color: #666;">18 of 24 scores in</span></span></div>
+</div>
+    <div style="margin-bottom: 16px;">
+  <div style="font-size: 12px; font-weight: 600; margin-bottom: 6px;">Set today</div>
+  <div style="display: flex; gap: 8px; font-size: 12px; line-height: 1.5;"><span style="color: #666666; flex: none; width: 66px; font-variant-numeric: tabular-nums;"></span><span style="flex: 1; min-width: 0;"><span style="color: #666;">Nothing set yet</span></span></div>
+</div>
+    <div style="margin-bottom: 16px;">
+  <div style="font-size: 12px; font-weight: 600; margin-bottom: 6px;">Coming up</div>
+  <div style="display: flex; gap: 8px; font-size: 12px; line-height: 1.5;"><span style="color: #666666; flex: none; width: 66px; font-variant-numeric: tabular-nums;">Thu 17</span><span style="flex: 1; min-width: 0;">Opinion paragraph due</span></div><div style="display: flex; gap: 8px; font-size: 12px; line-height: 1.5;"><span style="color: #666666; flex: none; width: 66px; font-variant-numeric: tabular-nums;">Fri 18</span><span style="flex: 1; min-width: 0;">Exit ticket 9/18</span></div>
+</div>
+    <div style="margin-bottom: 16px;">
+  <div style="font-size: 12px; font-weight: 600; margin-bottom: 6px;">The day</div>
+  <div style="display: flex; gap: 8px; font-size: 12px; line-height: 1.5;"><span style="color: #666666; flex: none; width: 66px; font-variant-numeric: tabular-nums;">Period</span><span style="flex: 1; min-width: 0;">Quarter 1, week 2 of 9</span></div><div style="display: flex; gap: 8px; font-size: 12px; line-height: 1.5;"><span style="color: #666666; flex: none; width: 66px; font-variant-numeric: tabular-nums;">Teaching</span><span style="flex: 1; min-width: 0;">4 blocks, 3h 20m</span></div>
+</div>
+  </div>
+</div>
+
+</div>
+</x-dc>
+</body>
+</html>

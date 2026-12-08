@@ -1,0 +1,380 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1a1a1a; background: #f4f4f4; font-size: 13px; line-height: 1.4; -webkit-font-smoothing: antialiased; }
+    a { color: #0b57d0; text-decoration: none; } a:hover { text-decoration: underline; }
+    .num { font-variant-numeric: tabular-nums; }
+    .label { font-size: 12px; color: #666666; }
+    
+  </style>
+</helmet>
+<div style="width: 1366px; height: 768px; display: flex; flex-direction: column; overflow: hidden; background: #f4f4f4; position: relative;">
+
+<div style="height: 48px; flex: none; display: flex; align-items: center; padding: 0 16px; gap: 16px; background: #ffffff; border-bottom: 1px solid #e0e0e0;">
+  <span style="font-weight: 600; font-size: 14px;">Greatbook</span>
+  <div style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 6px 0 8px; border-radius: 4px; border: 1px solid #bdbdbd; background: #ffffff; font-size: 13px; white-space: nowrap; "><span style="font-weight: 500;">Room 14 &middot; Grade 4</span><svg width="16" height="16" viewBox="0 0 20 20" style="flex: none; color: #666666;" aria-hidden="true"><path d="M6 8l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div style="display: flex; align-items: center; margin-left: 8px;"><div style="display: flex; align-items: center; height: 48px; padding: 0 2px; margin: 0 10px; box-sizing: border-box; border-bottom: 2px solid transparent; color: #666666; font-weight: 400; font-size: 13px;">Grid</div><div style="display: flex; align-items: center; height: 48px; padding: 0 2px; margin: 0 10px; box-sizing: border-box; border-bottom: 2px solid #0b57d0; color: #1a1a1a; font-weight: 600; font-size: 13px;">Calendar</div><div style="display: flex; align-items: center; height: 48px; padding: 0 2px; margin: 0 10px; box-sizing: border-box; border-bottom: 2px solid transparent; color: #666666; font-weight: 400; font-size: 13px;">Report cards</div><div style="display: flex; align-items: center; height: 48px; padding: 0 2px; margin: 0 10px; box-sizing: border-box; border-bottom: 2px solid transparent; color: #666666; font-weight: 400; font-size: 13px;">Trends</div><div style="display: flex; align-items: center; height: 48px; padding: 0 2px; margin: 0 10px; box-sizing: border-box; border-bottom: 2px solid transparent; color: #666666; font-weight: 400; font-size: 13px;">Setup</div></div>
+  <div style="flex: 1;"></div>
+  <div style="display: flex; align-items: center; gap: 14px; font-size: 13px;">
+    <span style="color: #666666; display: inline-flex; align-items: center; gap: 4px;"><svg width="14" height="14" viewBox="0 0 20 20" style="flex: none; color: currentColor;" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Saved</span>
+    <div style="display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 10px; border-radius: 4px; font-weight: 500; font-size: 13px; white-space: nowrap; background: transparent; color: #0b57d0; border: 1px solid transparent;">Undo</div>
+    <div style="display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 10px; border-radius: 4px; font-weight: 500; font-size: 13px; white-space: nowrap; background: #ffffff; color: #1a1a1a; border: 1px solid #bdbdbd;">Back up</div>
+  </div>
+</div>
+<div style="height: 44px; flex: none; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: #ffffff; border-bottom: 1px solid #e0e0e0;">
+  <div style="display: inline-flex; align-items: center; gap: 6px;">
+    <div style="display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 4px; border: 1px solid #bdbdbd; background: #ffffff;"><svg width="16" height="16" viewBox="0 0 20 20" style="flex: none; color: #666666;" aria-hidden="true"><path d="M12 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <span style="font-size: 13px; font-weight: 600; min-width: 150px; text-align: center;">September 2026</span>
+    <div style="display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 4px; border: 1px solid #bdbdbd; background: #ffffff;"><svg width="16" height="16" viewBox="0 0 20 20" style="flex: none; color: #666666;" aria-hidden="true"><path d="M8 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+  <div style="display: inline-flex; border: 1px solid #bdbdbd; border-radius: 4px; overflow: hidden;"><div style="height: 26px; padding: 0 10px; display: flex; align-items: center; font-size: 13px; background: #ffffff; color: #1a1a1a; border-right: 1px solid #bdbdbd;">Day</div><div style="height: 26px; padding: 0 10px; display: flex; align-items: center; font-size: 13px; background: #ffffff; color: #1a1a1a; border-right: 1px solid #bdbdbd;">Week</div><div style="height: 26px; padding: 0 10px; display: flex; align-items: center; font-size: 13px; background: #1a1a1a; color: #ffffff; border-right: 1px solid #bdbdbd;">Month</div></div>
+  <div style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 6px 0 8px; border-radius: 4px; border: 1px solid #bdbdbd; background: #ffffff; font-size: 13px; white-space: nowrap; "><span style="color: #666666;">Student</span><span style="font-weight: 500;">All</span><svg width="16" height="16" viewBox="0 0 20 20" style="flex: none; color: #666666;" aria-hidden="true"><path d="M6 8l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div style="flex: 1;"></div>
+  
+  <div style="display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 10px; border-radius: 4px; font-weight: 500; font-size: 13px; white-space: nowrap; background: #0b57d0; color: #ffffff; border: 1px solid #0b57d0;">+ Add block</div>
+</div>
+<div style="height: 32px; flex: none; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: rgba(11,87,208,0.06); border-bottom: 1px solid #e0e0e0; font-size: 12px;">
+  <strong>Sep 21 &ndash; 25 chosen</strong>
+  <span style="color: #666666;">5 school days</span>
+  <div style="display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 10px; border-radius: 4px; font-weight: 500; font-size: 13px; white-space: nowrap; background: #0b57d0; color: #ffffff; border: 1px solid #0b57d0;">No school</div>
+  <div style="display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 10px; border-radius: 4px; font-weight: 500; font-size: 13px; white-space: nowrap; background: #ffffff; color: #1a1a1a; border: 1px solid #bdbdbd;">Class not meeting</div>
+  <div style="display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 10px; border-radius: 4px; font-weight: 500; font-size: 13px; white-space: nowrap; background: #ffffff; color: #1a1a1a; border: 1px solid #bdbdbd;">Add a note</div>
+  <div style="flex: 1;"></div>
+  <div style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 6px 0 8px; border-radius: 4px; border: 1px solid #bdbdbd; background: #ffffff; font-size: 13px; white-space: nowrap; "><span style="color: #666666;">Classes</span><span style="font-weight: 500;">Room 14</span><svg width="16" height="16" viewBox="0 0 20 20" style="flex: none; color: #666666;" aria-hidden="true"><path d="M6 8l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</div>
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; background: #ffffff; border-top: 1px solid #e0e0e0;">
+  <div style="display: flex; flex: none;"><div style="flex: 1; min-width: 0; text-align: center; font-size: 11px; font-weight: 600; padding: 5px 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #f0f0f0;">Sunday</div><div style="flex: 1; min-width: 0; text-align: center; font-size: 11px; font-weight: 600; padding: 5px 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #f0f0f0;">Monday</div><div style="flex: 1; min-width: 0; text-align: center; font-size: 11px; font-weight: 600; padding: 5px 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #f0f0f0;">Tuesday</div><div style="flex: 1; min-width: 0; text-align: center; font-size: 11px; font-weight: 600; padding: 5px 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #f0f0f0;">Wednesday</div><div style="flex: 1; min-width: 0; text-align: center; font-size: 11px; font-weight: 600; padding: 5px 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #f0f0f0;">Thursday</div><div style="flex: 1; min-width: 0; text-align: center; font-size: 11px; font-weight: 600; padding: 5px 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #f0f0f0;">Friday</div><div style="flex: 1; min-width: 0; text-align: center; font-size: 11px; font-weight: 600; padding: 5px 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; background: #f0f0f0;">Saturday</div></div>
+  <div style="flex: 1; display: flex; min-height: 0;"><div style="flex: 1; min-width: 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0;  padding: 4px 5px; box-sizing: border-box; background: #fafafa; display: flex; flex-direction: column; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+    <span style="font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 400; color: #bbb;">30</span>
+    
+    
+  </div>
+  
+  
+  
+</div><div style="flex: 1; min-width: 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0;  padding: 4px 5px; box-sizing: border-box; background: #fafafa; display: flex; flex-direction: column; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+    <span style="font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 400; color: #bbb;">31</span>
+    
+    
+  </div>
+  
+  
+  
+</div><div style="flex: 1; min-width: 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0;  padding: 4px 5px; box-sizing: border-box; background: #f0f0f0; display: flex; flex-direction: column; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+    <span style="font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 600; color: #666666;">1</span>
+    
+    
+  </div>
+  
+  
+  
+</div><div style="flex: 1; min-width: 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0;  padding: 4px 5px; box-sizing: border-box; background: #f0f0f0; display: flex; flex-direction: column; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+    <span style="font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 600; color: #666666;">2</span>
+    
+    
+  </div>
+  
+  
+  
+</div><div style="flex: 1; min-width: 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0;  padding: 4px 5px; box-sizing: border-box; background: #f0f0f0; display: flex; flex-direction: column; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+    <span style="font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 600; color: #666666;">3</span>
+    
+    
+  </div>
+  
+  
+  
+</div><div style="flex: 1; min-width: 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0;  padding: 4px 5px; box-sizing: border-box; background: #f0f0f0; display: flex; flex-direction: column; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+    <span style="font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 600; color: #666666;">4</span>
+    
+    
+  </div>
+  
+  
+  
+</div><div style="flex: 1; min-width: 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0;  padding: 4px 5px; box-sizing: border-box; background: #f0f0f0; display: flex; flex-direction: column; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+    <span style="font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 600; color: #666666;">5</span>
+    
+    
+  </div>
+  
+  
+  
+</div></div><div style="flex: 1; display: flex; min-height: 0;"><div style="flex: 1; min-width: 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0;  padding: 4px 5px; box-sizing: border-box; background: #f0f0f0; display: flex; flex-direction: column; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+    <span style="font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 600; color: #666666;">6</span>
+    
+    
+  </div>
+  
+  
+  
+</div><div style="flex: 1; min-width: 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0;  padding: 4px 5px; box-sizing: border-box; background: #f0f0f0; display: flex; flex-direction: column; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+    <span style="font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 600; color: #666666;">7</span>
+    
+    
+  </div>
+  <div style="font-size: 10px; color: #666666; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px;">Labor Day</div>
+  <div style="font-size: 10px; color: #666666;">No school</div>
+  
+</div><div style="flex: 1; min-width: 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0;  padding: 4px 5px; box-sizing: border-box; background: #ffffff; display: flex; flex-direction: column; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+    <span style="font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 600; color: #1a1a1a;">8</span>
+    
+    <span style="font-size: 9px; color: #666666;">3 out</span>
+  </div>
+  <div style="font-size: 10px; color: #1a1a1a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px;">Quarter 1 begins</div>
+  
+  <div style="display: flex; height: 7px; margin-top: auto; border-radius: 2px; overflow: hidden; background: #f0f0f0;"><div style="flex: 20; background: #c2c2c2; opacity: 0.7;"></div><div style="flex: 65; background: #2a78d6; opacity: 0.7;"></div><div style="flex: 15; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 65; background: #eb6834; opacity: 0.7;"></div><div style="flex: 40; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 40; background: #1baf7a; opacity: 0.7;"></div><div style="flex: 45; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 50; background: #eda100; opacity: 0.7;"></div><div style="flex: 25; background: #c2c2c2; opacity: 0.7;"></div></div>
+</div><div style="flex: 1; min-width: 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0;  padding: 4px 5px; box-sizing: border-box; background: #ffffff; display: flex; flex-direction: column; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+    <span style="font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 600; color: #1a1a1a;">9</span>
+    
+    <span style="font-size: 9px; color: #666666;">2 out</span>
+  </div>
+  
+  
+  <div style="display: flex; height: 7px; margin-top: auto; border-radius: 2px; overflow: hidden; background: #f0f0f0;"><div style="flex: 20; background: #c2c2c2; opacity: 0.7;"></div><div style="flex: 65; background: #2a78d6; opacity: 0.7;"></div><div style="flex: 15; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 65; background: #eb6834; opacity: 0.7;"></div><div style="flex: 40; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 40; background: #1baf7a; opacity: 0.7;"></div><div style="flex: 45; background: #eda100; opacity: 0.7;"></div><div style="flex: 50; background: #eb6834; opacity: 0.7;"></div><div style="flex: 25; background: #c2c2c2; opacity: 0.7;"></div></div>
+</div><div style="flex: 1; min-width: 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0;  padding: 4px 5px; box-sizing: border-box; background: #ffffff; display: flex; flex-direction: column; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+    <span style="font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 600; color: #1a1a1a;">10</span>
+    
+    <span style="font-size: 9px; color: #666666;">3 out</span>
+  </div>
+  
+  
+  <div style="display: flex; height: 7px; margin-top: auto; border-radius: 2px; overflow: hidden; background: #f0f0f0;"><div style="flex: 20; background: #c2c2c2; opacity: 0.7;"></div><div style="flex: 65; background: #2a78d6; opacity: 0.7;"></div><div style="flex: 15; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 65; background: #eb6834; opacity: 0.7;"></div><div style="flex: 40; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 40; background: #1baf7a; opacity: 0.7;"></div><div style="flex: 45; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 50; background: #eda100; opacity: 0.7;"></div><div style="flex: 25; background: #c2c2c2; opacity: 0.7;"></div></div>
+</div><div style="flex: 1; min-width: 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0;  padding: 4px 5px; box-sizing: border-box; background: #ffffff; display: flex; flex-direction: column; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+    <span style="font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 600; color: #1a1a1a;">11</span>
+    
+    <span style="font-size: 9px; color: #666666;">2 out</span>
+  </div>
+  
+  
+  <div style="display: flex; height: 7px; margin-top: auto; border-radius: 2px; overflow: hidden; background: #f0f0f0;"><div style="flex: 20; background: #c2c2c2; opacity: 0.7;"></div><div style="flex: 65; background: #2a78d6; opacity: 0.7;"></div><div style="flex: 15; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 65; background: #eb6834; opacity: 0.7;"></div><div style="flex: 40; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 40; background: #1baf7a; opacity: 0.7;"></div><div style="flex: 45; background: #eda100; opacity: 0.7;"></div><div style="flex: 50; background: #eb6834; opacity: 0.7;"></div><div style="flex: 25; background: #c2c2c2; opacity: 0.7;"></div></div>
+</div><div style="flex: 1; min-width: 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0;  padding: 4px 5px; box-sizing: border-box; background: #f0f0f0; display: flex; flex-direction: column; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+    <span style="font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 600; color: #666666;">12</span>
+    
+    
+  </div>
+  
+  
+  
+</div></div><div style="flex: 1; display: flex; min-height: 0;"><div style="flex: 1; min-width: 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0;  padding: 4px 5px; box-sizing: border-box; background: #f0f0f0; display: flex; flex-direction: column; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+    <span style="font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 600; color: #666666;">13</span>
+    
+    
+  </div>
+  
+  
+  
+</div><div style="flex: 1; min-width: 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0;  padding: 4px 5px; box-sizing: border-box; background: #ffffff; display: flex; flex-direction: column; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+    <span style="font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 600; color: #1a1a1a;">14</span>
+    
+    <span style="font-size: 9px; color: #666666;">1 out</span>
+  </div>
+  
+  
+  <div style="display: flex; height: 7px; margin-top: auto; border-radius: 2px; overflow: hidden; background: #f0f0f0;"><div style="flex: 20; background: #c2c2c2; opacity: 0.7;"></div><div style="flex: 65; background: #2a78d6; opacity: 0.7;"></div><div style="flex: 15; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 65; background: #eb6834; opacity: 0.7;"></div><div style="flex: 40; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 40; background: #1baf7a; opacity: 0.7;"></div><div style="flex: 45; background: #eda100; opacity: 0.7;"></div><div style="flex: 50; background: #eb6834; opacity: 0.7;"></div><div style="flex: 25; background: #c2c2c2; opacity: 0.7;"></div></div>
+</div><div style="flex: 1; min-width: 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0;  padding: 4px 5px; box-sizing: border-box; background: #ffffff; display: flex; flex-direction: column; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+    <span style="font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 600; color: #1a1a1a;">15</span>
+    
+    <span style="font-size: 9px; color: #666666;">3 out</span>
+  </div>
+  
+  
+  <div style="display: flex; height: 7px; margin-top: auto; border-radius: 2px; overflow: hidden; background: #f0f0f0;"><div style="flex: 20; background: #c2c2c2; opacity: 0.7;"></div><div style="flex: 65; background: #2a78d6; opacity: 0.7;"></div><div style="flex: 15; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 65; background: #eb6834; opacity: 0.7;"></div><div style="flex: 40; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 40; background: #1baf7a; opacity: 0.7;"></div><div style="flex: 45; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 50; background: #eda100; opacity: 0.7;"></div><div style="flex: 25; background: #c2c2c2; opacity: 0.7;"></div></div>
+</div><div style="flex: 1; min-width: 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0;  padding: 4px 5px; box-sizing: border-box; background: #ffffff; display: flex; flex-direction: column; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+    <span style="font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 600; color: #1a1a1a;">16</span>
+    
+    <span style="font-size: 9px; color: #666666;">2 out</span>
+  </div>
+  
+  
+  <div style="display: flex; height: 7px; margin-top: auto; border-radius: 2px; overflow: hidden; background: #f0f0f0;"><div style="flex: 20; background: #c2c2c2; opacity: 0.7;"></div><div style="flex: 65; background: #2a78d6; opacity: 0.7;"></div><div style="flex: 15; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 65; background: #eb6834; opacity: 0.7;"></div><div style="flex: 40; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 40; background: #1baf7a; opacity: 0.7;"></div><div style="flex: 45; background: #eda100; opacity: 0.7;"></div><div style="flex: 50; background: #eb6834; opacity: 0.7;"></div><div style="flex: 25; background: #c2c2c2; opacity: 0.7;"></div></div>
+</div><div style="flex: 1; min-width: 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0;  padding: 4px 5px; box-sizing: border-box; background: #ffffff; display: flex; flex-direction: column; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+    <span style="font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 600; color: #1a1a1a;">17</span>
+    
+    <span style="font-size: 9px; color: #666666;">3 out</span>
+  </div>
+  
+  
+  <div style="display: flex; height: 7px; margin-top: auto; border-radius: 2px; overflow: hidden; background: #f0f0f0;"><div style="flex: 20; background: #c2c2c2; opacity: 0.7;"></div><div style="flex: 65; background: #2a78d6; opacity: 0.7;"></div><div style="flex: 15; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 65; background: #eb6834; opacity: 0.7;"></div><div style="flex: 40; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 40; background: #1baf7a; opacity: 0.7;"></div><div style="flex: 45; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 50; background: #eda100; opacity: 0.7;"></div><div style="flex: 25; background: #c2c2c2; opacity: 0.7;"></div></div>
+</div><div style="flex: 1; min-width: 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0;  padding: 4px 5px; box-sizing: border-box; background: #ffffff; display: flex; flex-direction: column; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+    <span style="font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 600; color: #1a1a1a;">18</span>
+    <span style="font-size: 9px; color: #0b57d0; border: 1px solid #0b57d0; border-radius: 2px; padding: 0 3px;">Changed</span>
+    <span style="font-size: 9px; color: #666666;">2 out</span>
+  </div>
+  <div style="font-size: 10px; color: #1a1a1a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px;">Assembly</div>
+  
+  <div style="display: flex; height: 7px; margin-top: auto; border-radius: 2px; overflow: hidden; background: #f0f0f0;"><div style="flex: 20; background: #c2c2c2; opacity: 0.7;"></div><div style="flex: 65; background: #2a78d6; opacity: 0.7;"></div><div style="flex: 15; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 65; background: #eb6834; opacity: 0.7;"></div><div style="flex: 40; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 40; background: #1baf7a; opacity: 0.7;"></div><div style="flex: 45; background: #eda100; opacity: 0.7;"></div><div style="flex: 50; background: #eb6834; opacity: 0.7;"></div><div style="flex: 25; background: #c2c2c2; opacity: 0.7;"></div></div>
+</div><div style="flex: 1; min-width: 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0;  padding: 4px 5px; box-sizing: border-box; background: #f0f0f0; display: flex; flex-direction: column; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+    <span style="font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 600; color: #666666;">19</span>
+    
+    
+  </div>
+  
+  
+  
+</div></div><div style="flex: 1; display: flex; min-height: 0;"><div style="flex: 1; min-width: 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0;  padding: 4px 5px; box-sizing: border-box; background: #f0f0f0; display: flex; flex-direction: column; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+    <span style="font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 600; color: #666666;">20</span>
+    
+    
+  </div>
+  
+  
+  
+</div><div style="flex: 1; min-width: 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; box-shadow: inset 0 0 0 2px #0b57d0; padding: 4px 5px; box-sizing: border-box; background: rgba(11,87,208,0.07); display: flex; flex-direction: column; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+    <span style="font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 600; color: #1a1a1a;">21</span>
+    
+    <span style="font-size: 9px; color: #666666;">1 out</span>
+  </div>
+  
+  
+  <div style="display: flex; height: 7px; margin-top: auto; border-radius: 2px; overflow: hidden; background: #f0f0f0;"><div style="flex: 20; background: #c2c2c2; opacity: 0.7;"></div><div style="flex: 65; background: #2a78d6; opacity: 0.7;"></div><div style="flex: 15; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 65; background: #eb6834; opacity: 0.7;"></div><div style="flex: 40; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 40; background: #1baf7a; opacity: 0.7;"></div><div style="flex: 45; background: #eda100; opacity: 0.7;"></div><div style="flex: 50; background: #eb6834; opacity: 0.7;"></div><div style="flex: 25; background: #c2c2c2; opacity: 0.7;"></div></div>
+</div><div style="flex: 1; min-width: 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; box-shadow: inset 0 0 0 2px #0b57d0; padding: 4px 5px; box-sizing: border-box; background: rgba(11,87,208,0.07); display: flex; flex-direction: column; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+    <span style="font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 600; color: #1a1a1a;">22</span>
+    
+    <span style="font-size: 9px; color: #666666;">3 out</span>
+  </div>
+  
+  
+  <div style="display: flex; height: 7px; margin-top: auto; border-radius: 2px; overflow: hidden; background: #f0f0f0;"><div style="flex: 20; background: #c2c2c2; opacity: 0.7;"></div><div style="flex: 65; background: #2a78d6; opacity: 0.7;"></div><div style="flex: 15; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 65; background: #eb6834; opacity: 0.7;"></div><div style="flex: 40; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 40; background: #1baf7a; opacity: 0.7;"></div><div style="flex: 45; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 50; background: #eda100; opacity: 0.7;"></div><div style="flex: 25; background: #c2c2c2; opacity: 0.7;"></div></div>
+</div><div style="flex: 1; min-width: 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; box-shadow: inset 0 0 0 2px #0b57d0; padding: 4px 5px; box-sizing: border-box; background: rgba(11,87,208,0.07); display: flex; flex-direction: column; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+    <span style="font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 600; color: #1a1a1a;">23</span>
+    
+    <span style="font-size: 9px; color: #666666;">2 out</span>
+  </div>
+  <div style="font-size: 10px; color: #1a1a1a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px;">Picture day</div>
+  
+  <div style="display: flex; height: 7px; margin-top: auto; border-radius: 2px; overflow: hidden; background: #f0f0f0;"><div style="flex: 20; background: #c2c2c2; opacity: 0.7;"></div><div style="flex: 65; background: #2a78d6; opacity: 0.7;"></div><div style="flex: 15; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 65; background: #eb6834; opacity: 0.7;"></div><div style="flex: 40; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 40; background: #1baf7a; opacity: 0.7;"></div><div style="flex: 45; background: #eda100; opacity: 0.7;"></div><div style="flex: 50; background: #eb6834; opacity: 0.7;"></div><div style="flex: 25; background: #c2c2c2; opacity: 0.7;"></div></div>
+</div><div style="flex: 1; min-width: 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; box-shadow: inset 0 0 0 2px #0b57d0; padding: 4px 5px; box-sizing: border-box; background: rgba(11,87,208,0.07); display: flex; flex-direction: column; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+    <span style="font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 600; color: #1a1a1a;">24</span>
+    
+    <span style="font-size: 9px; color: #666666;">3 out</span>
+  </div>
+  
+  
+  <div style="display: flex; height: 7px; margin-top: auto; border-radius: 2px; overflow: hidden; background: #f0f0f0;"><div style="flex: 20; background: #c2c2c2; opacity: 0.7;"></div><div style="flex: 65; background: #2a78d6; opacity: 0.7;"></div><div style="flex: 15; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 65; background: #eb6834; opacity: 0.7;"></div><div style="flex: 40; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 40; background: #1baf7a; opacity: 0.7;"></div><div style="flex: 45; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 50; background: #eda100; opacity: 0.7;"></div><div style="flex: 25; background: #c2c2c2; opacity: 0.7;"></div></div>
+</div><div style="flex: 1; min-width: 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; box-shadow: inset 0 0 0 2px #0b57d0; padding: 4px 5px; box-sizing: border-box; background: rgba(11,87,208,0.07); display: flex; flex-direction: column; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+    <span style="font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 600; color: #1a1a1a;">25</span>
+    <span style="font-size: 9px; color: #0b57d0; border: 1px solid #0b57d0; border-radius: 2px; padding: 0 3px;">Changed</span>
+    <span style="font-size: 9px; color: #666666;">2 out</span>
+  </div>
+  <div style="font-size: 10px; color: #1a1a1a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px;">Early release</div>
+  
+  <div style="display: flex; height: 7px; margin-top: auto; border-radius: 2px; overflow: hidden; background: #f0f0f0;"><div style="flex: 20; background: #c2c2c2; opacity: 0.7;"></div><div style="flex: 65; background: #2a78d6; opacity: 0.7;"></div><div style="flex: 15; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 65; background: #eb6834; opacity: 0.7;"></div><div style="flex: 40; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 40; background: #1baf7a; opacity: 0.7;"></div><div style="flex: 45; background: #eda100; opacity: 0.7;"></div><div style="flex: 50; background: #eb6834; opacity: 0.7;"></div><div style="flex: 25; background: #c2c2c2; opacity: 0.7;"></div></div>
+</div><div style="flex: 1; min-width: 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0;  padding: 4px 5px; box-sizing: border-box; background: #f0f0f0; display: flex; flex-direction: column; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+    <span style="font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 600; color: #666666;">26</span>
+    
+    
+  </div>
+  
+  
+  
+</div></div><div style="flex: 1; display: flex; min-height: 0;"><div style="flex: 1; min-width: 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0;  padding: 4px 5px; box-sizing: border-box; background: #f0f0f0; display: flex; flex-direction: column; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+    <span style="font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 600; color: #666666;">27</span>
+    
+    
+  </div>
+  
+  
+  
+</div><div style="flex: 1; min-width: 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0;  padding: 4px 5px; box-sizing: border-box; background: #ffffff; display: flex; flex-direction: column; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+    <span style="font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 600; color: #1a1a1a;">28</span>
+    
+    <span style="font-size: 9px; color: #666666;">1 out</span>
+  </div>
+  
+  
+  <div style="display: flex; height: 7px; margin-top: auto; border-radius: 2px; overflow: hidden; background: #f0f0f0;"><div style="flex: 20; background: #c2c2c2; opacity: 0.7;"></div><div style="flex: 65; background: #2a78d6; opacity: 0.7;"></div><div style="flex: 15; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 65; background: #eb6834; opacity: 0.7;"></div><div style="flex: 40; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 40; background: #1baf7a; opacity: 0.7;"></div><div style="flex: 45; background: #eda100; opacity: 0.7;"></div><div style="flex: 50; background: #eb6834; opacity: 0.7;"></div><div style="flex: 25; background: #c2c2c2; opacity: 0.7;"></div></div>
+</div><div style="flex: 1; min-width: 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0;  padding: 4px 5px; box-sizing: border-box; background: #ffffff; display: flex; flex-direction: column; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+    <span style="font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 600; color: #1a1a1a;">29</span>
+    
+    <span style="font-size: 9px; color: #666666;">3 out</span>
+  </div>
+  
+  
+  <div style="display: flex; height: 7px; margin-top: auto; border-radius: 2px; overflow: hidden; background: #f0f0f0;"><div style="flex: 20; background: #c2c2c2; opacity: 0.7;"></div><div style="flex: 65; background: #2a78d6; opacity: 0.7;"></div><div style="flex: 15; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 65; background: #eb6834; opacity: 0.7;"></div><div style="flex: 40; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 40; background: #1baf7a; opacity: 0.7;"></div><div style="flex: 45; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 50; background: #eda100; opacity: 0.7;"></div><div style="flex: 25; background: #c2c2c2; opacity: 0.7;"></div></div>
+</div><div style="flex: 1; min-width: 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0;  padding: 4px 5px; box-sizing: border-box; background: #ffffff; display: flex; flex-direction: column; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+    <span style="font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 600; color: #1a1a1a;">30</span>
+    
+    <span style="font-size: 9px; color: #666666;">2 out</span>
+  </div>
+  
+  
+  <div style="display: flex; height: 7px; margin-top: auto; border-radius: 2px; overflow: hidden; background: #f0f0f0;"><div style="flex: 20; background: #c2c2c2; opacity: 0.7;"></div><div style="flex: 65; background: #2a78d6; opacity: 0.7;"></div><div style="flex: 15; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 65; background: #eb6834; opacity: 0.7;"></div><div style="flex: 40; background: rgba(0,0,0,0.13); opacity: 1;"></div><div style="flex: 40; background: #1baf7a; opacity: 0.7;"></div><div style="flex: 45; background: #eda100; opacity: 0.7;"></div><div style="flex: 50; background: #eb6834; opacity: 0.7;"></div><div style="flex: 25; background: #c2c2c2; opacity: 0.7;"></div></div>
+</div><div style="flex: 1; min-width: 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0;  padding: 4px 5px; box-sizing: border-box; background: #fafafa; display: flex; flex-direction: column; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+    <span style="font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 400; color: #bbb;">1</span>
+    
+    
+  </div>
+  
+  
+  
+</div><div style="flex: 1; min-width: 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0;  padding: 4px 5px; box-sizing: border-box; background: #fafafa; display: flex; flex-direction: column; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+    <span style="font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 400; color: #bbb;">2</span>
+    
+    
+  </div>
+  
+  
+  
+</div><div style="flex: 1; min-width: 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0;  padding: 4px 5px; box-sizing: border-box; background: #fafafa; display: flex; flex-direction: column; overflow: hidden;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+    <span style="font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 400; color: #bbb;">3</span>
+    
+    
+  </div>
+  
+  
+  
+</div></div>
+</div>
+<div style="height: 26px; flex: none; display: flex; align-items: center; gap: 16px; padding: 0 12px; font-size: 11px; color: #666666; border-top: 1px solid #e0e0e0; background: #ffffff;">
+  <span>The strip across each day is its blocks, each as wide a share as it is of the day. Gray is time the class is away.</span>
+  <div style="flex: 1;"></div>
+  <span>18 school days in September</span>
+</div>
+
+</div>
+</x-dc>
+</body>
+</html>

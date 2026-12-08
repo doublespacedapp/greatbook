@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Merged into the generated Info.plist by Tauri.
+
+  These are the words macOS shows if it ever asks a teacher whether this app may reach
+  one of the folders it protects. Nothing the app does on its own goes near them: the
+  gradebook and its backups both default to the app's own folder for that reason. But a
+  teacher may choose Documents or Desktop themselves from Settings, and if the system
+  asks about it then, the reason it gives should be a sentence they can act on rather
+  than the bare name of an application.
+-->
+<plist version="1.0">
+  <dict>
+    <key>NSDocumentsFolderUsageDescription</key>
+    <string>Greatbook needs this to keep your gradebook in the folder you chose.</string>
+    <key>NSDesktopFolderUsageDescription</key>
+    <string>Greatbook needs this to keep your gradebook in the folder you chose.</string>
+    <key>NSDownloadsFolderUsageDescription</key>
+    <string>Greatbook needs this to keep your gradebook in the folder you chose.</string>
+  </dict>
+</plist>

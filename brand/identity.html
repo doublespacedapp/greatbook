@@ -1,0 +1,330 @@
+<!doctype html><meta charset="utf-8">
+<title>Doublespaced and greatbook — identity</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{
+    --page:#faf9f7; --ink:#1b1d21; --mut:#6b7480; --line:#e2ded8;
+    --panel:#1f2226; --panel-lt:#f1eee9; --accent:#1f4e79;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--ink);
+    font:16px/1.6 ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:56px 24px 96px}
+  h1{font-size:30px;line-height:1.25;margin:0 0 6px;letter-spacing:-.01em}
+  .sub{color:var(--mut);margin:0 0 10px}
+  .meta{color:var(--mut);font:12px ui-monospace,monospace;margin:0 0 44px}
+  h2{font-size:21px;margin:52px 0 4px;letter-spacing:-.01em;padding-top:20px;border-top:1px solid var(--line)}
+  h3{font-size:15px;margin:30px 0 8px;letter-spacing:.02em}
+  p{margin:0 0 14px}
+  .lede{color:var(--mut);margin:0 0 22px}
+  code{font:13px ui-monospace,monospace;background:#efece7;padding:1px 5px;border-radius:4px}
+  .spec{width:100%;border-collapse:collapse;margin:14px 0 8px;font:13px ui-monospace,monospace}
+  .spec th{text-align:left;font-weight:400;color:var(--mut);padding:6px 12px 6px 0;
+    vertical-align:top;width:44%;border-bottom:1px solid var(--line)}
+  .spec td{padding:6px 0;border-bottom:1px solid var(--line)}
+  .show{border-radius:14px;padding:26px 28px;margin:16px 0;display:flex;
+    gap:26px;align-items:center;flex-wrap:wrap;background:var(--panel)}
+  .show.lt{background:var(--panel-lt)}
+  .show img{display:block;max-width:100%}
+  .show:not(.lt) img{filter:invert(1) brightness(2)}
+  .sq{width:76px;height:76px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--panel)}
+  .sq.lt{background:var(--panel-lt)}
+  .sq img{width:58px}
+  .sq.s{width:40px;height:40px} .sq.s img{width:30px}
+  .cap{font:12px ui-monospace,monospace;color:var(--mut);margin:-4px 0 20px}
+  ul{margin:0 0 14px;padding-left:20px} li{margin-bottom:7px}
+  .note{border-left:3px solid var(--accent);padding:2px 0 2px 16px;margin:18px 0;color:#3d434b}
+  .files{font:13px ui-monospace,monospace;background:#f2efea;border-radius:10px;padding:16px 18px;margin:14px 0}
+  .files div{padding:2px 0}
+  .files span{color:var(--mut)}
+  @media (max-width:620px){ .wrap{padding:36px 18px 70px} h1{font-size:25px} }
+</style>
+<div class="wrap">
+
+<h1>Doublespaced and greatbook</h1>
+<p class="sub">Identity specification — the studio mark, the product mark, and the wordmarks.</p>
+<p class="meta">13 September 2026 &middot; all measurements in the shared 46-unit em</p>
+
+<p>Two marks, one hand. The studio mark is a typographic joke set on ruled paper. The product mark is a pencil that has just drawn a check. They share a typeface, an em, a stroke logic, and the same idea about what paper is.</p>
+
+<p>Everything here is drawn from the original Figma outlines. No letterform was redrawn — the words are the same paths, repositioned.</p>
+
+<h3>The unit</h3>
+<p>Every measurement below is in units of a 46-unit em, derived from the original artwork rather than assumed: the ascender measures 34.5 units (0.75 em) and the descender 9.6 (0.21 em). The wordmark stem is 11.4 units, or 33% of the ascender — a fairly bold monoline.</p>
+
+<h2>Doublespaced</h2>
+<p class="lede">The studio mark.</p>
+
+<p>The name describes its own setting. Two words, stacked, sitting on consecutive ruled lines, with the second indented — and the <code>b</code> of &ldquo;double&rdquo; standing directly above the <code>p</code> of &ldquo;spaced&rdquo;, the two letters being vertical mirrors of one another.</p>
+
+<div class="show"><img src="assets/doublespaced-lockup.svg" style="width:300px"></div>
+<p class="cap">doublespaced-lockup.svg — the primary mark</p>
+
+<h3>What changed from the Figma file</h3>
+<p>The export contained two designs, not three: <code>double spaced.svg</code> and <code>double spaced-1.svg</code> were byte-identical. Three corrections were made.</p>
+
+<ul>
+  <li><b>The b/p column is now exact.</b> The two letters were 0.09 units out of alignment — an export rounding artifact, not intent. They are the same width, and both edges were off by the same amount, so line two is shifted by <code>0.093803</code> and the column is now true.</li>
+  <li><b>The leading was reset.</b> The original sat at 1.09 em, which is single spacing; the <code>-2</code> variant sat at 1.74 em, which is one-and-a-half. Neither was double. It is now 2.18 em — exactly two rule intervals, so the name is literally true.</li>
+  <li><b>The rules were rebuilt.</b> The eight exported line files were 246 by 1 units with the stroke running from y=0.5 to y=1.5 — geometry that clips in most renderers. Three of the eight also carried a 1px rise; the other five were level, so the tilt was a drag artifact rather than a decision. The rules here are level.</li>
+</ul>
+
+<div class="note">
+  <p style="margin:0"><b>Three rules, and the middle one is empty.</b> That empty rule is the whole design. Without it the mark shows two words set far apart, which a reader has to take on trust; with it, the skipped line is visible and the name proves itself. It is also what forces the leading: the words have to land on rules one and three, so the spacing is not a matter of taste but a consequence of the grid.</p>
+</div>
+
+<h3>Geometry</h3>
+<table class="spec">
+  <tr><th>Rule interval</th><td>50.14 units = 1.09 em — single spacing for this face</td></tr>
+  <tr><th>Leading (baseline to baseline)</th><td>two rule intervals = 100.28 units = 2.18 em</td></tr>
+  <tr><th>Baselines</th><td>34.5, then 84.64 left empty, then 134.78</td></tr>
+  <tr><th>Indent of line two</th><td>52.99 units (1.15 em), set by the b/p column</td></tr>
+  <tr><th>Rule to ascender ratio</th><td>1.45</td></tr>
+  <tr><th>Rule weight</th><td>2 units — 18% of the 11.4 stem</td></tr>
+  <tr><th>Rule overhang</th><td>22 units each side; 243 of rule against a 199 wordmark</td></tr>
+</table>
+
+<p>The cost of this setting is size. The lockup is 253 by 152 units — nearly as tall as it is wide — and the void through the middle means the two words stop cohering as one object when the mark gets small. That is what the plain wordmark below is for, and it is why the minimum size for the lockup is high.</p>
+
+<h3>The compact wordmark</h3>
+<p>The lockup carries the full joke. The wordmark compresses it: the two words move closer and the empty rule between them becomes a drawn one. The idea survives at a fraction of the height, because a line between two words says the same thing a skipped line does — it just says it in the space available.</p>
+
+<div class="show lt" style="padding:22px 26px">
+  <img src="assets/doublespaced-wordmark.svg" style="width:210px">
+  <img src="assets/doublespaced-wordmark.svg" style="width:120px">
+</div>
+<p class="cap">doublespaced-wordmark.svg — 1.5 em, one rule, centred in the gap</p>
+
+<table class="spec">
+  <tr><th>Leading</th><td>1.5 em = 69 units; baselines 34.5 and 103.5</td></tr>
+  <tr><th>Rule position</th><td>y 51.75 — centred between the first baseline and the second line&rsquo;s ascender top</td></tr>
+  <tr><th>Rule width</th><td>0 to 199, flush: it starts at &ldquo;double&rdquo; and ends at &ldquo;spaced&rdquo;, so it measures the mark</td></tr>
+  <tr><th>Height against the lockup</th><td>121 units versus 152 — about a fifth shorter, and far less empty</td></tr>
+</table>
+
+<p>Two things were tried and rejected. At 1.35 em the rule sits close enough under &ldquo;double&rdquo; to read as an underline of that word rather than a line between the two. Giving the rule an overhang, as the lockup&rsquo;s rules have, breaks the alignment with the words and gains nothing at this size.</p>
+
+<p>Below about 110px the rule falls under one device pixel and greys out. There is no smaller variant: setting the two words solid would be a third asset, and it has not been drawn.</p>
+
+
+<h2>greatbook</h2>
+<p class="lede">The product mark.</p>
+
+<p>A check mark whose left arm is a line drawn in pencil, and whose right arm is the pencil itself. The mark reads as a check at a glance and resolves into a pencil on inspection.</p>
+
+<p>The geometry is what makes it work rather than a coincidence worth pointing out: a pencil icon is conventionally drawn tip-down at roughly 57 degrees, and a check mark's long arm sits at about 55. They are the same gesture, so the pencil can occupy the arm without distorting either shape.</p>
+
+<div class="show">
+  <div class="sq"><img src="assets/greatbook-mark.svg"></div>
+  <div class="sq s"><img src="assets/greatbook-mark.svg"></div>
+</div>
+<p class="cap">greatbook-mark.svg, at 58 and 30 units</p>
+
+<h3>The plus is not optional</h3>
+<p>There is one mark, and it has the plus. The plus means <i>exceeds the standard</i> — a check-plus is what a teacher actually writes, and it names the thing the product measures. A plain check would be a different and much more generic mark, so no plus-less variant exists and none should be made by deleting the group.</p>
+
+<div class="note">
+  <p style="margin:0"><b>This sets the minimum size, and it is the mark&rsquo;s real constraint.</b> The plus is a 2.2-unit stroke with 3.4-unit arms; below about 32px it stops resolving as a cross and reads as a speck. There is no smaller fallback in this package. If the mark is needed at favicon size, the answer is a redrawn small variant — the plus enlarged relative to the pencil and the ferrule bands dropped — not this file scaled down and not this file with the plus removed. That variant has not been drawn.</p>
+</div>
+
+<h3>How big in the square</h3>
+<p>Both marks fill 91% of the 64 canvas — content 58 units wide, centred, leaving a 3-unit margin on the long axis. That is right for the SVG used inline and for a square tile where nothing crops it.</p>
+<p>The scale factor is 1.139 against the construction geometry, chosen so the content — pencil, drawn line and plus together — spans 58 of the 64 units.</p>
+
+<div class="note">
+  <p style="margin:0"><b>Maskable icons are the exception, and they go the other way.</b> A maskable PWA icon may be cropped to a circle of 80% diameter, so the content has to fit inside that circle rather than inside the square. For this mark's proportions that caps it at scale 0.807 — content 41 units wide, or 64% of the canvas. A maskable export is a separate file with more padding, not the same file at a different size.</p>
+</div>
+
+<h3>Geometry</h3>
+<table class="spec">
+  <tr><th>Canvas</th><td>64 by 64, content optically centred</td></tr>
+  <tr><th>Content fill</th><td>58 units wide (91%); maskable variant 41 units (64%)</td></tr>
+  <tr><th>Pencil axis</th><td>-55 degrees</td></tr>
+  <tr><th>Pencil length / width</th><td>38.5 / 8</td></tr>
+  <tr><th>Tip cone</th><td>0 to 9 along the axis</td></tr>
+  <tr><th>Segment gaps</th><td>1.6 units — real gaps, not overlaid strokes</td></tr>
+  <tr><th>Body / band / eraser</th><td>10.6&ndash;29.3 / 30.9&ndash;32.5 / 34.1&ndash;38.5</td></tr>
+  <tr><th>Drawn line</th><td>constant 2.8, round caps both ends</td></tr>
+  <tr><th>Line curve</th><td>cubic S, control offsets +6 and -2 at t = 0.34 and 0.70</td></tr>
+  <tr><th>Line length / angle</th><td>21 units at 47 degrees</td></tr>
+  <tr><th>Gap at the tip</th><td>2.5 units</td></tr>
+  <tr><th>Plus</th><td>stroke 2.2, arms 3.4, offset (6.4, -3.2) from the eraser corner</td></tr>
+</table>
+<p style="color:var(--mut);font-size:14px">These are construction values, in the same 46-unit em as the wordmarks. The delivered files apply the fill scale on top of them, so measuring the SVG directly will give larger numbers.</p>
+
+<h3>Three things that are load-bearing</h3>
+<ul>
+  <li><b>The drawn line owns the corner.</b> It runs the full left arm and stops at the vertex. It must not continue up the right arm — that reads as a pencil hovering over a squiggle rather than as a check.</li>
+  <li><b>The gap is 2.5.</b> Closer and the line's round cap crowds the tip, so the point stops reading as sharpened. Further and the two strokes separate into unrelated objects, because the corner is implied entirely by the angle between them.</li>
+  <li><b>The curve is an S, not a bow.</b> The bend sits mid-arm and straightens as it approaches the vertex. Bending the control points near the corner rounds it into a U, and the check is gone.</li>
+</ul>
+
+<h3>The pencil segments are gaps</h3>
+<p>The wood line, ferrule band and eraser are four separate filled shapes with space between them, not one shape with background-coloured strokes painted over it. That distinction matters: the painted version only works against the one background it was drawn against, and would show as grey slashes on the site blue.</p>
+
+<div class="show" style="background:var(--accent)">
+  <div class="sq" style="background:transparent"><img src="assets/greatbook-mark.svg"></div>
+  <div class="sq s" style="background:transparent"><img src="assets/greatbook-mark.svg"></div>
+  <span style="color:#dbe6f0;font:12px ui-monospace,monospace">currentColor on #1f4e79</span>
+</div>
+
+<h2>Wordmarks and lockups</h2>
+
+<p>Both wordmarks are set in the same monoline geometric sans, kept as outlines. No new typeface was introduced, and that is a decision rather than an omission.</p>
+
+<p>The app and the site both use <code>system-ui</code> on purpose — the app stylesheet states it: <i>system font, white surfaces, gray hairlines, one blue for controls and selection</i>. There is no brand typeface to be consistent with. Adding an editorial serif for the logo would introduce a third voice against a system-font interface and buy nothing. It would also land in well-trodden territory: Instrument Serif in particular is the current house face of AI product marketing.</p>
+
+<div class="show"><img src="assets/greatbook-lockup.svg" style="width:330px"></div>
+<div class="show lt"><img src="assets/greatbook-lockup.svg" style="width:330px"></div>
+<p class="cap">greatbook-lockup.svg, reversed and on light</p>
+
+<table class="spec">
+  <tr><th>Mark height in the lockup</th><td>equal to the ascender, 34.5 units</td></tr>
+  <tr><th>Mark scale</th><td>0.911</td></tr>
+  <tr><th>Gap, mark to wordmark</th><td>17 units</td></tr>
+  <tr><th>Alignment</th><td>shared baseline at 34.5</td></tr>
+</table>
+
+<p>No rule runs under the greatbook lockup. Two stacked words need a rule to explain why they are stacked; a mark beside a word does not, and the rule only competed with the pencil.</p>
+
+<h2>Colour</h2>
+
+<p>Doublespaced is black and white. greatbook is blue and white, on the blue the product already uses.</p>
+
+<h3>The blue is the app's own</h3>
+<p>No new colour was chosen. <code>#0b57d0</code> is <code>--primary</code> in <code>src/index.css</code>, and <code>#8ab4f8</code> is its dark-theme counterpart. The website's <code>page.css</code> already uses the same pair, so the mark, the app and the site now agree.</p>
+
+<table class="spec">
+  <tr><th>Light</th><td><code>#0b57d0</code> — <code>--primary</code></td></tr>
+  <tr><th>Dark</th><td><code>#8ab4f8</code> — <code>--primary</code> under <code>.dark</code></td></tr>
+  <tr><th>Reversed</th><td><code>#ffffff</code> on <code>#0b57d0</code></td></tr>
+</table>
+
+<div class="note">
+  <p style="margin:0">The site's <code>site/icon.svg</code> is currently <code>#1f4e79</code>, which matches neither token. It predates this work and should be replaced by one of the tiles below.</p>
+</div>
+
+<h3>One blue, not two tones</h3>
+<p>The obvious embellishment is a blue pencil drawing a grey graphite line, and it was tested. It fails twice over. The grey recedes far enough that the two strokes stop reading as one check, and below about 40px the line drops out entirely and leaves a pencil with nothing under it. It also argues with the app's own stated rule — <i>one blue for controls and selection</i>. The mark is a single colour.</p>
+
+<h3>The blue must swap with the theme</h3>
+<p>The light blue is not legible on the dark background: <code>#0b57d0</code> on <code>#1a1a1a</code> measures 2.73:1. Use the dark token instead, and the mark is comfortable at 8.26:1.</p>
+
+<table class="spec">
+  <tr><th>#0b57d0 on #ffffff</th><td>6.39:1</td></tr>
+  <tr><th>#0b57d0 on #f4f4f4</th><td>5.81:1</td></tr>
+  <tr><th>#ffffff on #0b57d0</th><td>6.39:1</td></tr>
+  <tr><th>#8ab4f8 on #1a1a1a</th><td>8.26:1</td></tr>
+  <tr><th>#0b57d0 on #1a1a1a</th><td>2.73:1 — do not use</td></tr>
+</table>
+
+<h3>currentColor or baked — and the trap</h3>
+<p>The base marks are <code>currentColor</code> with <code>fill="none"</code> on the root. Inside the app that is the right form: set <code>color: var(--primary)</code> and the mark follows the theme on its own, with no second asset and no JavaScript.</p>
+
+<div class="note">
+  <p style="margin:0 0 8px"><b>This only works when the SVG is inlined in the DOM.</b> An SVG loaded through <code>&lt;img src="..."&gt;</code> is an isolated document: <code>currentColor</code> and CSS custom properties from the page never reach it, and there is no error — it silently falls back.</p>
+  <p style="margin:0">Tested: the two-tone lockup inlined renders correctly in both themes. The same file via <code>&lt;img&gt;</code> keeps the light-mode blue and paints &ldquo;book&rdquo; black, which on the dark background is all but invisible. The same trap applies to every <code>currentColor</code> asset here.</p>
+</div>
+
+<p>So: inline the SVG (import it as a component, or paste it) when you want it to theme itself. Use the <code>-blue</code> / <code>-blue-dark</code> files, which have the values baked in, for <code>&lt;img&gt;</code>, CSS backgrounds, favicons, PNG exports, and anywhere else CSS cannot reach — and swap them with a media query or the theme class rather than relying on inheritance.</p>
+
+<h3>Blue in the wordmark</h3>
+
+<p>greatbook is a compound, and the seam is not obvious in a single word set in a single colour. Colouring the two halves shows it — <span style="color:#0b57d0">great</span>book — without adding the gap that would make it read as two separate words. That is the difference from the spacing treatment that was rejected earlier: the word stays one object, and the colour only hints at how to parse it. For a coined name people have not seen before, that is worth having.</p>
+
+<div class="show lt" style="padding:22px 26px">
+  <img src="assets/greatbook-wordmark-twotone.svg" style="width:230px">
+  <img src="assets/greatbook-wordmark-twotone.svg" style="width:120px">
+</div>
+<p class="cap">greatbook-wordmark-twotone.svg — great in --primary, book in --foreground</p>
+
+<p><b>The accent goes on &ldquo;great&rdquo;, not &ldquo;book&rdquo;.</b> Two reasons. &ldquo;great&rdquo; is the distinctive half — &ldquo;book&rdquo; is the generic noun, and accenting it would emphasise the part that is least yours. And it puts the colour at the start, so the eye enters the word rather than being pulled past the ink to the end.</p>
+
+<h3>Which lockup</h3>
+<p>Both work; they differ in how loud they are.</p>
+<ul>
+  <li><code>greatbook-lockup-blue.svg</code> — blue mark, ink word. The calmest, and the safest at small sizes and in dense interfaces. Use it as the default.</li>
+  <li><code>greatbook-lockup-twotone.svg</code> — blue mark, blue &ldquo;great&rdquo;, ink &ldquo;book&rdquo;. The mark and the first half form one blue element that the ink then resolves. Better for the site header and anywhere the name needs to teach itself.</li>
+</ul>
+
+<div class="show lt" style="padding:22px 26px;flex-direction:column;align-items:flex-start">
+  <img src="assets/greatbook-lockup-blue.svg" style="width:300px">
+  <img src="assets/greatbook-lockup-twotone.svg" style="width:300px">
+</div>
+<p class="cap">the default, then the two-tone</p>
+
+<div class="note">
+  <p style="margin:0"><b>The two-tone has no reversed form.</b> On a blue ground the whole lockup goes white and the split disappears, because a second colour would have to be either a tint of the blue it sits on or a second hue the palette does not have. Use <code>greatbook-lockup-white.svg</code> there and accept that the compound is not shown. Any layout that depends on the split reading must not be placed on blue.</p>
+</div>
+
+<h3>Icon tiles</h3>
+<p>Two tiles, both full-bleed blue — no rounding is drawn in, because every platform applies its own.</p>
+<ul>
+  <li><code>greatbook-icon-tile.svg</code> — mark at 80%. The standard app icon.</li>
+  <li><code>greatbook-icon-maskable.svg</code> — mark at 64%, which is what fits inside the 80% crop circle. On the standard tile both the plus and the line's tail cross that circle and would be clipped.</li>
+</ul>
+
+<p>One optical note: light-on-dark strokes appear thinner than dark-on-light at the same weight. It is not worth two assets at these sizes, but if the reversed mark ever looks weak in use, a slightly heavier variant for dark grounds is a legitimate fix rather than a bug.</p>
+
+<h2>Clear space</h2>
+<p>Every tight-cropped asset — both wordmarks and all the lockups — carries a built-in 4-unit margin on all four sides. The square marks do not need one: their 91% fill already leaves the equivalent.</p>
+<p>The margin is not decoration. Viewbox bounds here are computed from the geometry box <i>expanded by half of each element&rsquo;s stroke width</i>, because <code>getBBox()</code> reports geometry only and ignores stroke. Sized from the raw geometry box, the drawn line&rsquo;s round cap — which is the leftmost ink in every greatbook lockup — falls 1.4 units outside the viewport and is sheared flat. The 4 units sit on top of that correction so the stroke ends read as terminals rather than as crops.</p>
+<p>Treat the 4 units as the minimum; more clear space around the logo in a layout is always fine.</p>
+
+<h2>Minimum sizes</h2>
+<table class="spec">
+  <tr><th>doublespaced-lockup</th><td>160px wide — below this the rules grey out and the words come apart</td></tr>
+  <tr><th>doublespaced-wordmark</th><td>110px wide</td></tr>
+  <tr><th>greatbook-mark</th><td>32px — set by the plus, which stops resolving below it</td></tr>
+  <tr><th>greatbook-lockup</th><td>140px wide</td></tr>
+</table>
+
+<h2>Don&rsquo;t</h2>
+<ul>
+  <li>Don&rsquo;t set either wordmark in live type. Both are outlines; the original typeface is not identified and the metrics here depend on these exact paths.</li>
+  <li>Don&rsquo;t tilt the rules. The 1px rise in the original export was inconsistent across the eight files and is not a design feature.</li>
+  <li>Don&rsquo;t use the mark below 32px, and don&rsquo;t make a smaller version by deleting the plus. A plain check is a different, far more generic mark.</li>
+  <li>Don&rsquo;t add a rule under the greatbook lockup, and don&rsquo;t put ruled lines behind the greatbook mark — check-beside-ruled-lines is the to-do list convention used by Todoist, Things, Google Tasks and Microsoft To Do.</li>
+  <li>Don&rsquo;t recolour the pencil&rsquo;s gaps. They are absences, not white shapes.</li>
+</ul>
+
+<h2>Files</h2>
+<div class="files">
+  <div>doublespaced-lockup.svg <span>— primary studio mark, three rules, 2.18 em</span></div>
+  <div>doublespaced-wordmark.svg <span>— compact, one rule between the words, 1.5 em</span></div>
+  <div>greatbook-mark.svg <span>— the product mark, 64 square</span></div>
+  <div>greatbook-wordmark.svg <span>— word alone</span></div>
+  <div>greatbook-lockup.svg <span>— mark and word</span></div>
+  <div style="height:10px"></div>
+  <div>greatbook-mark-blue.svg <span>— #0b57d0 baked in</span></div>
+  <div>greatbook-mark-blue-dark.svg <span>— #8ab4f8 for dark grounds</span></div>
+  <div>greatbook-icon-tile.svg <span>— white on blue, mark at 80%</span></div>
+  <div>greatbook-icon-maskable.svg <span>— white on blue, mark at 64%</span></div>
+  <div style="height:10px"></div>
+  <div>greatbook-wordmark-twotone.svg <span>— great blue, book ink</span></div>
+  <div>greatbook-wordmark-twotone-dark.svg <span>— dark theme</span></div>
+  <div>greatbook-lockup-blue.svg <span>— blue mark, ink word (default)</span></div>
+  <div>greatbook-lockup-blue-dark.svg <span>— dark theme</span></div>
+  <div>greatbook-lockup-twotone.svg <span>— blue mark, great blue, book ink</span></div>
+  <div>greatbook-lockup-twotone-dark.svg <span>— dark theme</span></div>
+  <div>greatbook-lockup-white.svg <span>— all white, for blue grounds</span></div>
+  <div style="height:10px"></div>
+  <div>greatbook-wordmark-twotone-themed.svg <span>— in-app: book is currentColor, great is --gb-accent</span></div>
+  <div>greatbook-lockup-twotone-themed.svg <span>— same, for the lockup</span></div>
+</div>
+
+<p>The two <code>-themed</code> files are for use inside the app, <b>inlined in the DOM</b>. Set <code>color: var(--foreground)</code> and <code>--gb-accent: var(--primary)</code> on the container and both halves follow the light and dark themes with no second asset. Loaded through <code>&lt;img&gt;</code> they fall back and break on dark — see the note under Colour. For <code>&lt;img&gt;</code>, use the baked pairs instead.</p>
+
+<h2>Source</h2>
+<p><code>source/</code> holds the original Figma export unmodified, plus the zip it arrived in. Every asset here is derived from those outlines — the letterforms were never redrawn, only repositioned and recoloured — so that folder is the one thing in this package that cannot be regenerated.</p>
+<p>Note that <code>double spaced.svg</code> and <code>double spaced-1.svg</code> in it are byte-identical, and that all nine glyph paths arrive merged into a single <code>&lt;path&gt;</code> per file. Splitting them into lines, and into &ldquo;great&rdquo; and &ldquo;book&rdquo;, is done by clustering contour bounding boxes — so if the export is ever replaced, that clustering has to be re-run rather than assumed.</p>
+
+<h2>Not yet done</h2>
+<ul>
+  <li>PNG and .ico rasters from the tiles — favicon, PWA 192 and 512, and the Tauri sizes. The SVG sources are here; nothing has been rasterised.</li>
+  <li>Replacing <code>site/icon.svg</code> in the website repo, which is still <code>#1f4e79</code>.</li>
+  <li>The rules as a page device on the site — section dividers, a ruled hero — which is where they do more work than they could inside a logo.</li>
+  <li>The pencil&rsquo;s wood line is currently the same weight as the ferrule bands. Lightening it slightly would let the point read sharper.</li>
+</ul>
+
+</div>

@@ -1,0 +1,26 @@
+[
+  {
+    "file": "ccss-math.json",
+    "name": "Common Core: Math",
+    "publisher": "National Governors Association Center for Best Practices, Council of Chief State School Officers",
+    "standards": 517,
+    "groups": 186,
+    "attribution": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved. Used under the Common Core public license."
+  },
+  {
+    "file": "ccss-ela.json",
+    "name": "Common Core: English Language Arts",
+    "publisher": "National Governors Association Center for Best Practices, Council of Chief State School Officers",
+    "standards": 1024,
+    "groups": 59,
+    "attribution": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved. Used under the Common Core public license."
+  },
+  {
+    "file": "ngss.json",
+    "name": "Next Generation Science Standards",
+    "publisher": "NGSS Lead States (Achieve, Inc.)",
+    "standards": 208,
+    "groups": 61,
+    "attribution": "NGSS Lead States. 2013. Next Generation Science Standards: For States, By States. Washington, DC: The National Academies Press. Reproduced for classroom use as permitted by the NGSS copyright terms."
+  }
+]

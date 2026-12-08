@@ -1,0 +1,58 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Greatbook",
+  "version": "0.9.99",
+  "identifier": "app.doublespaced.greatbook",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://127.0.0.1:5173",
+    "beforeBuildCommand": "pnpm build:desktop",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Greatbook",
+        "width": 1366,
+        "height": 800,
+        "minWidth": 1024,
+        "minHeight": 640,
+        "center": true,
+        "dragDropEnabled": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEI5MzlBMkMxREIwRDc0QjcKUldTM2RBM2J3YUk1dVI3Y205YUhtL2tDajBud2RpQzdPd0NMNmU1QTNra2VSVnVKb0lYZElyN2cK",
+      "endpoints": [
+        "https://github.com/doublespacedapp/greatbook/releases/latest/download/latest.json"
+      ],
+      "windows": { "installMode": "passive" }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "dmg", "app"],
+    "publisher": "Doublespaced",
+    "createUpdaterArtifacts": true,
+    "category": "Education",
+    "shortDescription": "A gradebook for teachers",
+    "longDescription": "A gradebook for teachers of any grade, from kindergarten through twelfth. Works offline and keeps every score in a file you own.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  }
+}
