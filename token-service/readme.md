@@ -25,10 +25,23 @@ A request with no `Origin` header, such as one from curl, is answered without CO
 
 ## The license check
 
-Before handing back a refreshed token that reaches Google Drive, the worker asks the shop whether the license the app sent is still good (`license.js`).
-It reads Drive from the scope Google granted, not from anything the app sent, so the account-only sign-in used to activate a key is never checked.
-A first sign-in is never checked either, because a teacher signs in before they can activate a key.
-A shop that cannot be reached or answers unfamiliarly lets the token through; only a key the shop withdrew or never sold is refused.
+Before handing back access to Google Drive, the worker asks the shop whether the license the app sent is still good (`license.js`).
+What it checks depends on what Google granted, read from Google's own answer rather than from anything the app sent:
 
-`ENFORCE_LICENSE` in `wrangler.toml` starts at `"false"`, which refuses nothing and logs what it would have refused (`npx wrangler tail --config token-service/wrangler.toml`).
-Switch it to `"true"` and redeploy once the app version that sends its license has reached teachers, because older installs send none and would lose Drive.
+| Google granted                                       | Sign-in (code exchange)                                                                                | Refresh                                          |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------ |
+| `openid email drive.file`, the app's one sign-in     | Handed back; the access token only with a license the shop grants for the account in Google's id_token | Needs a license the shop grants for that account |
+| `drive.file` alone, from installs before this change | Refused, so no new grant of this kind is handed out                                                    | Allowed with no license; checked if one is sent  |
+| Anything else, such as `openid email` alone          | Untouched                                                                                              | Untouched                                        |
+
+The account is sent to the shop as the activation's condition, and the shop refuses an activation made for a different account.
+Activations made before keys were tied to accounts have no condition, and the shop does not compare them.
+A shop that cannot be reached or answers unfamiliarly lets the request through; only a key the shop withdrew, never sold, or activated for another account is refused.
+
+`ENFORCE_LICENSE` in `wrangler.toml` starts at `"false"`, which refuses nothing and logs what it would have done (`npx wrangler tail --config token-service/wrangler.toml`).
+Switching it to `"true"` does not cut off installs from before the one sign-in, which keep refreshing what they hold; it only stops them signing in to Drive from scratch, which they can do again once they update.
+
+## Its address
+
+The worker answers at `https://tokens.doublespaced.app` (a Workers custom domain, set in `wrangler.toml`) and still at its `workers.dev` address, which installs from before the move call.
+Keep `workers_dev = true` while any of those are in use.
