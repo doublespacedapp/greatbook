@@ -36,7 +36,7 @@ export const license = {
   // Redeeming. The account is asked for first.
   signIn: 'Sign in with Google',
   // The line above the sign-in button, saying what the Google account is used for.
-  whyAccount: 'Your key is tied to your Google account.',
+  whyAccount: 'Your key is tied to your Google account, and your copy is kept in its Google Drive.',
   signedInAs: (email: string) => `Signed in as ${email}.`,
   // The label of the field a key is pasted into.
   pasteKey: 'Key',
