@@ -3,7 +3,7 @@ import { exists, mkdir, readTextFile, remove, writeTextFile } from '@tauri-apps/
 import { join } from '@tauri-apps/api/path'
 import { fetch as throughRust } from '@tauri-apps/plugin-http'
 
-import { DRIVE_SCOPE, desktopGoogleClientId, tokenServiceUrl } from '@/premium/config'
+import { GOOGLE_SCOPE, desktopGoogleClientId, tokenServiceUrl } from '@/premium/config'
 
 import { appFolder } from './app-folder'
 import {
@@ -11,10 +11,12 @@ import {
   type AuthorizeAsk,
   type GoogleAuth,
   type GoogleAuthDeps,
+  type HeldAccount,
   type HeldRefreshToken,
   type SendExchange,
   createGoogleAuth,
   exchangeThrough,
+  readAccount,
 } from './google-auth'
 
 // Getting permission to reach the teacher's Google Drive, from the desktop app.
@@ -44,14 +46,12 @@ export type DesktopGoogleAuthDeps = {
   exchange?: SendExchange
   // Where the refresh token is kept between launches.
   held?: HeldRefreshToken
+  // Where the account from the last sign-in is kept.
+  account?: HeldAccount
 }
 
-// A refresh token kept in a named file, so that two grants can be held at once.
-//
-// Two are asked for separately and mean different things: reaching the teacher's Drive,
-// and knowing which Google account this is. One file for both would mean each sign-in
-// overwrote the other's token, and a teacher who redeemed a key would then be asked to
-// sign in to their own Drive again the next time they opened the app.
+// Text kept in a named file in the app folder: the refresh token in google.json, and the
+// account it was granted for beside it.
 export function tokensIn(file: string): HeldRefreshToken {
   // The name resolved against the app's own folder. Absolute rather than a name plus
   // BaseDirectory.AppConfig, which resolves to a folder named after the bundle
@@ -92,6 +92,30 @@ export function tokensIn(file: string): HeldRefreshToken {
 
 const onDisk = tokensIn(TOKEN_FILE)
 
+// The account the sign-in in TOKEN_FILE was for, in a file beside it.
+const ACCOUNT_FILE = 'google-account.json'
+
+function accountIn(file: string): HeldAccount {
+  const text = tokensIn(file)
+  // Kept as the same one-field record tokensIn writes, holding the account as JSON, so
+  // reading, writing and clearing a file in the app folder is written down once.
+  return {
+    read: async () => {
+      const found = await text.read()
+      if (found === undefined) return undefined
+      try {
+        return readAccount(JSON.parse(found))
+      } catch {
+        return undefined
+      }
+    },
+    write: (account) => text.write(JSON.stringify(account)),
+    clear: () => text.clear(),
+  }
+}
+
+const accountOnDisk = accountIn(ACCOUNT_FILE)
+
 // The desktop's way to Google: a port on this machine, which Google is told to send the
 // teacher back to, and the shell waiting on it. The shell answers a command it could not
 // carry out by rejecting, which is how "the port could not be opened" and "signing in
@@ -113,10 +137,11 @@ export function createDesktopGoogleAuth(deps: DesktopGoogleAuthDeps = {}): Googl
   return createGoogleAuth({
     clientId: deps.clientId ?? desktopGoogleClientId(),
     tokenServiceUrl: serviceUrl,
-    scope: deps.scope ?? DRIVE_SCOPE,
+    scope: deps.scope ?? GOOGLE_SCOPE,
     ...(deps.clock === undefined ? {} : { clock: deps.clock }),
     ...(deps.license === undefined ? {} : { license: deps.license }),
     held: deps.held ?? onDisk,
+    account: deps.account ?? accountOnDisk,
     send: deps.exchange ?? exchangeThrough(throughRust, serviceUrl),
     authorize: loopbackAuthorize(
       deps.listen ?? (() => invoke<number>('oauth_listen')),
