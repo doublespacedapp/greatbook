@@ -70,7 +70,7 @@ export function driveConfigured(): boolean {
 // token-service/readme.md. Empty means Google Drive is not offered in a browser, because
 // a browser cannot hold a refresh token without it. Filled in by hand after deploying.
 export function tokenServiceUrl(): string {
-  return 'https://greatbook-token-service.playniteachievements-workshop-worker.workers.dev'
+  return 'https://tokens.doublespaced.app'
 }
 
 // Whether a browser can be offered Drive at all, which needs both the client id and
