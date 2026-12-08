@@ -72,7 +72,7 @@
       "identifier": "http:default",
       "allow": [
         {
-          "url": "https://greatbook-token-service.playniteachievements-workshop-worker.workers.dev/*"
+          "url": "https://tokens.doublespaced.app/*"
         },
         {
           "url": "https://www.googleapis.com/*"

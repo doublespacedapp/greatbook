@@ -106,9 +106,16 @@ function renderSection(
   return { premium }
 }
 
-// Pasting a key and pressing the button, which is now the whole of redeeming one: no
-// click to get to the field, and no sign-in, because a key is not tied to an account.
+// The one Google sign-in, which comes before the field: a key is tied to the account it is
+// redeemed with, and the same sign-in is what reaches Drive afterwards.
+async function signIn(user: ReturnType<typeof userEvent.setup>) {
+  await user.click(screen.getByRole('button', { name: 'Sign in with Google' }))
+  await screen.findByLabelText('Key')
+}
+
+// Signing in, pasting a key, and pressing the button: the whole of redeeming one.
 async function redeemKey(user: ReturnType<typeof userEvent.setup>, key = 'GREATBOOK-ABCD-1234') {
+  await signIn(user)
   await user.type(screen.getByLabelText('Key'), key)
   await user.click(screen.getByRole('button', { name: 'Unlock' }))
 }
@@ -133,15 +140,24 @@ describe('a teacher who has not bought anything', () => {
     expect(screen.getByText(/for use on any computer/)).toBeVisible()
   })
 
-  // The field is simply there, and no Google window ever opens. Binding a key to an
-  // account never stopped one being shared -- the activation limit does that -- so the
-  // second consent screen it cost was charged for a label. See binding.ts.
-  it('offers the field with no sign-in at all', () => {
+  // The sign-in first, and the field once there is an account to tie the key to. One
+  // sign-in, which is also the one that reaches Drive. See binding.ts.
+  it('asks for the Google account first, and says why', () => {
     renderSection()
 
+    expect(screen.getByRole('button', { name: 'Sign in with Google' })).toBeVisible()
+    expect(screen.getByText(/tied to your Google account/)).toBeVisible()
+    expect(screen.queryByLabelText('Key')).not.toBeInTheDocument()
+  })
+
+  it('offers the field, naming the account, once signed in', async () => {
+    const user = userEvent.setup()
+    renderSection()
+
+    await signIn(user)
+
     expect(screen.getByLabelText('Key')).toBeVisible()
-    expect(screen.queryByRole('button', { name: 'Sign in with Google' })).not.toBeInTheDocument()
-    expect(screen.queryByText(/tied to your Google account/)).not.toBeInTheDocument()
+    expect(screen.getByText('Signed in as teacher@example.org.')).toBeVisible()
   })
 
   // The two halves were side by side and equal, which asked a teacher to choose a path
@@ -158,16 +174,17 @@ describe('a teacher who has not bought anything', () => {
 
   // Both steps on screen at once, so a teacher part-way through redeeming who decides to
   // buy after all is not stranded.
-  it('keeps the shop reachable beside the field', () => {
+  it('keeps the shop reachable beside the field', async () => {
+    const user = userEvent.setup()
     renderSection()
+    await signIn(user)
 
     expect(screen.getByRole('link', { name: 'Get the premium version' })).toBeVisible()
     expect(screen.getByLabelText('Key')).toBeVisible()
   })
 
-  // Nothing is said about an account, because none was asked for and none was checked.
-  // Naming one here would be claiming something the app did not verify.
-  it('names no account', () => {
+  // Nothing is said about an account before one has been signed in to.
+  it('names no account before signing in', () => {
     renderSection()
 
     expect(screen.queryByText(/Signed in as/)).not.toBeInTheDocument()
@@ -180,6 +197,7 @@ describe('every way a key can fail', () => {
     const shop = fakeAuthority()
     renderSection({ authority: shop })
 
+    await signIn(user)
     await user.type(screen.getByLabelText('Key'), 'ABC')
     await user.click(screen.getByRole('button', { name: 'Unlock' }))
 
@@ -192,6 +210,7 @@ describe('every way a key can fail', () => {
     const user = userEvent.setup()
     renderSection({ authority: fakeAuthority({ kind: 'problem', problem: { kind: 'unknown' } }) })
 
+    await signIn(user)
     await user.type(screen.getByLabelText('Key'), 'GRADEBOOK-ABCD-1234')
     await user.click(screen.getByRole('button', { name: 'Unlock' }))
 
@@ -205,6 +224,7 @@ describe('every way a key can fail', () => {
       authority: fakeAuthority({ kind: 'problem', problem: { kind: 'allUsedUp', limit: 5 } }),
     })
 
+    await signIn(user)
     await user.type(screen.getByLabelText('Key'), 'GRADEBOOK-ABCD-1234')
     await user.click(screen.getByRole('button', { name: 'Unlock' }))
 
@@ -215,6 +235,7 @@ describe('every way a key can fail', () => {
     const user = userEvent.setup()
     renderSection({ authority: fakeAuthority({ kind: 'status', status: 'revoked' }) })
 
+    await signIn(user)
     await user.type(screen.getByLabelText('Key'), 'GRADEBOOK-ABCD-1234')
     await user.click(screen.getByRole('button', { name: 'Unlock' }))
 
@@ -232,23 +253,24 @@ describe('every way a key can fail', () => {
       }),
     })
 
+    await signIn(user)
     await user.type(screen.getByLabelText('Key'), 'GRADEBOOK-ABCD-1234')
     await user.click(screen.getByRole('button', { name: 'Unlock' }))
 
     expect(screen.getByRole('alert')).toHaveTextContent(/needs the internet once/)
   })
 
-  // A teacher whose district blocks Google, or who has no Google account at all, can
-  // still redeem a key. Nothing here asks Google anything, so there is no sign-in left
-  // to fail -- which is the point of not tying a key to an account.
-  it('redeems a key where Google cannot be reached at all', async () => {
+  // A teacher whose district blocks Google, or who declined, is told so and stays where
+  // they were: what they bought is a copy in their Google Drive, which needs the account.
+  it('says so when the Google sign-in does not happen, and keeps the sign-in on offer', async () => {
     const user = userEvent.setup()
     renderSection({ identity: cannotSignIn() })
 
-    await redeemKey(user)
+    await user.click(screen.getByRole('button', { name: 'Sign in with Google' }))
 
-    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Reopen now' })).toBeVisible()
+    expect(await screen.findByRole('alert')).toBeVisible()
+    expect(screen.getByRole('button', { name: 'Sign in with Google' })).toBeVisible()
+    expect(screen.queryByLabelText('Key')).not.toBeInTheDocument()
   })
 })
 
@@ -285,17 +307,18 @@ describe('a key that works', () => {
     expect(reopen).toHaveBeenCalled()
   })
 
-  // Records that it is tied to nobody, rather than recording an account it never checked.
-  // The shop still has the activation, so the key is still counted and still revocable --
-  // what is absent is a claim about who a person is.
-  it('ties the license to no account', async () => {
+  // Tied to the account Google named at the sign-in, which is what the token service
+  // checks before it hands back access to Drive.
+  it('ties the license to the account signed in to', async () => {
     const user = userEvent.setup()
-    const { premium } = renderSection()
+    const shop = fakeAuthority()
+    const { premium } = renderSection({ authority: shop })
 
     await redeemKey(user)
 
     const held = premium.getState().premium
-    expect(held.kind === 'licensed' && isBound(held.entitlement.boundTo)).toBe(false)
+    expect(held.kind === 'licensed' && isBound(held.entitlement.boundTo)).toBe(true)
+    expect(held.kind === 'licensed' && held.entitlement.boundTo.sub).toBe('google-sub-1')
   })
 })
 
@@ -355,10 +378,10 @@ describe('a sign-in that has just come back to the page', () => {
     const back = justCameBack('GREATBOOK-ABCD-1234')
     renderSection({ identity: back.identity })
 
-    expect(screen.getByLabelText('Key')).toHaveValue('GREATBOOK-ABCD-1234')
     await waitFor(() => {
       expect(screen.getByText('Signed in as teacher@example.org.')).toBeVisible()
     })
+    expect(screen.getByLabelText('Key')).toHaveValue('GREATBOOK-ABCD-1234')
     expect(back.asked()).toBe(1)
   })
 
@@ -392,7 +415,7 @@ describe('a sign-in that has just come back to the page', () => {
       },
     })
 
-    expect(screen.getByLabelText('Key')).toHaveValue('')
+    expect(screen.getByRole('button', { name: 'Sign in with Google' })).toBeVisible()
     expect(asked).toBe(0)
   })
 })
@@ -405,6 +428,7 @@ describe('the key field', () => {
     const reopen = vi.fn()
     const { premium } = renderSection({ reopen, reopenAfter: 0 })
 
+    await signIn(user)
     await user.type(screen.getByLabelText('Key'), 'GREATBOOK-ABCD-1234{Enter}')
 
     await waitFor(() => {

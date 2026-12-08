@@ -13,6 +13,7 @@ const signedIn: GoogleAuth = {
   ready: () => Promise.resolve(true),
   silentToken: () => okAsync({ value: 'token', expiresAt: Date.now() + 3_600_000 }),
   requestToken: () => okAsync({ value: 'token', expiresAt: Date.now() + 3_600_000 }),
+  account: () => okAsync({ sub: 'sub-1', email: 'teacher@school.org' }),
   forgetToken: () => undefined,
   signOut: () => Promise.resolve(),
 }

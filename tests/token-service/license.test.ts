@@ -3,18 +3,40 @@ import { describe, expect, it, vi } from 'vitest'
 import {
   type LicenseEnv,
   type Send,
+  accountIn,
+  grantKind,
   licenseStanding,
-  mayHandBack,
-  reachesDrive,
+  verdict,
+  withoutAccess,
 } from '../../token-service/license.js'
 
 // The token service's license check, without a Cloudflare runtime or the shop.
 //
 // The shop is a stand-in that answers one response and keeps what it was asked, so each
-// case states what the shop said and what the worker did with it.
+// case states what Google granted, what the shop said, and what the worker did with it.
 
 const DRIVE = 'https://www.googleapis.com/auth/drive.file'
 const ENV: LicenseEnv = { POLAR_ORG_ID: 'shop-1', POLAR_API: 'https://shop.test' }
+const ENFORCING: LicenseEnv = { ...ENV, ENFORCE_LICENSE: 'true' }
+
+// An id_token naming an account, in the shape Google sends: three base64url parts.
+const idToken = (sub: string) =>
+  `header.${btoa(JSON.stringify({ sub, email: 'a@b.org' })).replace(/=+$/, '')}.signature`
+
+const legacyDrive = (over: Record<string, unknown> = {}) => ({
+  access_token: 'token-1',
+  expires_in: 3599,
+  scope: DRIVE,
+  ...over,
+})
+const accountDrive = (sub = 'sub-1', over: Record<string, unknown> = {}) => ({
+  access_token: 'token-1',
+  expires_in: 3599,
+  refresh_token: 'refresh-1',
+  scope: `openid ${DRIVE} https://www.googleapis.com/auth/userinfo.email`,
+  id_token: idToken(sub),
+  ...over,
+})
 
 const licensed = (over: Record<string, string> = {}) =>
   new URLSearchParams({
@@ -24,30 +46,42 @@ const licensed = (over: Record<string, string> = {}) =>
     activation_id: 'activation-1',
     ...over,
   })
+const bare = () => new URLSearchParams({ grant_type: 'refresh_token', refresh_token: 'r' })
 
 function shop(answer: Response | Error) {
   const asked: { url: string; body: Record<string, unknown> }[] = []
   const send: Send = (url, init) => {
-    asked.push({ url, body: JSON.parse(init.body as string) as Record<string, unknown> })
+    const body =
+      typeof init.body === 'string' ? (JSON.parse(init.body) as Record<string, unknown>) : {}
+    asked.push({ url, body })
     return answer instanceof Error ? Promise.reject(answer) : Promise.resolve(answer)
   }
   return { asked, send }
 }
 
 const says = (status: string) => new Response(JSON.stringify({ status }), { status: 200 })
+const notFound = () => new Response('{}', { status: 404 })
 
-describe('which tokens are checked', () => {
-  it('checks a token Google granted for Drive', () => {
-    expect(reachesDrive({ access_token: 't', scope: `openid ${DRIVE}` })).toBe(true)
+describe('what Google granted', () => {
+  it('tells Drive with the account from Drive alone, by the scope Google granted', () => {
+    expect(grantKind(accountDrive())).toBe('accountDrive')
+    expect(grantKind(legacyDrive())).toBe('legacyDrive')
   })
 
-  it('leaves the account-only sign-in alone, because buying a key needs it', () => {
-    expect(reachesDrive({ access_token: 't', scope: 'openid email' })).toBe(false)
+  it('counts a sign-in that came back without an access token as a grant', () => {
+    expect(grantKind(withoutAccess(accountDrive()))).toBe('accountDrive')
   })
 
-  it('leaves an answer without a token alone, so Google’s own refusals pass through', () => {
-    expect(reachesDrive({ error: 'invalid_grant', scope: DRIVE })).toBe(false)
-    expect(reachesDrive(undefined)).toBe(false)
+  it('leaves the account-only grant and Google’s refusals alone', () => {
+    expect(grantKind({ access_token: 't', scope: 'openid email' })).toBe('other')
+    expect(grantKind({ error: 'invalid_grant', scope: DRIVE })).toBe('other')
+    expect(grantKind(undefined)).toBe('other')
+  })
+
+  it('reads the account from Google’s id_token, and nothing from a broken one', () => {
+    expect(accountIn(accountDrive('sub-9'))).toBe('sub-9')
+    expect(accountIn({ id_token: 'not-a-token' })).toBeUndefined()
+    expect(accountIn({})).toBeUndefined()
   })
 })
 
@@ -63,17 +97,16 @@ describe('what the shop says', () => {
     })
   })
 
-  it('sends the account condition when the license is bound to one', async () => {
+  it('names the account Google granted for, over any account the app sent', async () => {
     const polar = shop(says('granted'))
-    await licenseStanding(ENV, licensed({ google_sub: 'sub-1' }), polar.send)
+    await licenseStanding(ENV, licensed({ google_sub: 'claimed' }), polar.send, 'sub-1')
     expect(polar.asked[0]?.body['conditions']).toEqual({ google_sub: 'sub-1' })
   })
 
-  it('reads a withdrawn key and a key the shop never sold as refused', async () => {
+  it('reads a withdrawn key, a key never sold, and another account’s activation as refused', async () => {
     expect(await licenseStanding(ENV, licensed(), shop(says('revoked')).send)).toBe('refused')
     expect(await licenseStanding(ENV, licensed(), shop(says('disabled')).send)).toBe('refused')
-    const notFound = new Response('{}', { status: 404 })
-    expect(await licenseStanding(ENV, licensed(), shop(notFound).send)).toBe('refused')
+    expect(await licenseStanding(ENV, licensed(), shop(notFound()).send)).toBe('refused')
   })
 
   it('reads a shop that is down or unfamiliar as unknown, not refused', async () => {
@@ -86,37 +119,152 @@ describe('what the shop says', () => {
 
   it('does not ask the shop when no license was sent', async () => {
     const polar = shop(says('granted'))
-    const bare = new URLSearchParams({ grant_type: 'refresh_token', refresh_token: 'r' })
-    expect(await licenseStanding(ENV, bare, polar.send)).toBe('missing')
+    expect(await licenseStanding(ENV, bare(), polar.send)).toBe('missing')
     expect(polar.asked).toHaveLength(0)
   })
 })
 
-describe('whether the token goes back', () => {
-  const bare = new URLSearchParams({ grant_type: 'refresh_token', refresh_token: 'r' })
-  const enforcing: LicenseEnv = { ...ENV, ENFORCE_LICENSE: 'true' }
-
-  it('refuses a missing or refused license when enforcing', async () => {
-    expect(await mayHandBack(enforcing, bare, shop(says('granted')).send)).toBe(false)
-    expect(await mayHandBack(enforcing, licensed(), shop(says('revoked')).send)).toBe(false)
+describe('installs from before the one sign-in', () => {
+  it('keep refreshing with no license, so nobody who has not updated is cut off', async () => {
+    expect(
+      await verdict(ENFORCING, 'refresh_token', legacyDrive(), bare(), shop(says('granted')).send),
+    ).toBe('pass')
   })
 
-  it('hands back a granted license, and one the shop could not be asked about', async () => {
-    expect(await mayHandBack(enforcing, licensed(), shop(says('granted')).send)).toBe(true)
-    expect(await mayHandBack(enforcing, licensed(), shop(new Error('x')).send)).toBe(true)
+  it('lose a refresh only for a license the shop refuses', async () => {
+    const refused = shop(says('revoked'))
+    expect(await verdict(ENFORCING, 'refresh_token', legacyDrive(), licensed(), refused.send)).toBe(
+      'refuse',
+    )
   })
 
-  it('refuses nothing while not enforcing, so older installs keep working', async () => {
+  it('get no new Drive-only sign-in, because anything that could get one could skip the license', async () => {
+    const code = new URLSearchParams({ grant_type: 'authorization_code' })
+    expect(
+      await verdict(
+        ENFORCING,
+        'authorization_code',
+        legacyDrive(),
+        code,
+        shop(says('granted')).send,
+      ),
+    ).toBe('refuse')
+  })
+})
+
+describe('the one sign-in, with the account', () => {
+  it('hands Drive back for a license the shop grants for that account', async () => {
+    const polar = shop(says('granted'))
+    expect(
+      await verdict(ENFORCING, 'refresh_token', accountDrive('sub-1'), licensed(), polar.send),
+    ).toBe('pass')
+    expect(polar.asked[0]?.body['conditions']).toEqual({ google_sub: 'sub-1' })
+  })
+
+  it('refuses a refresh with no license, or one made for another account', async () => {
+    expect(
+      await verdict(ENFORCING, 'refresh_token', accountDrive(), bare(), shop(says('granted')).send),
+    ).toBe('refuse')
+    expect(
+      await verdict(ENFORCING, 'refresh_token', accountDrive(), licensed(), shop(notFound()).send),
+    ).toBe('refuse')
+  })
+
+  it('refuses when Google’s answer names no account', async () => {
+    const answer = accountDrive('sub-1', { id_token: undefined })
+    expect(
+      await verdict(ENFORCING, 'refresh_token', answer, licensed(), shop(says('granted')).send),
+    ).toBe('refuse')
+  })
+
+  // A refresh may come back without an id_token. The account is then asked of Google with
+  // the access token it carries, and is still never taken from the app.
+  it('asks Google whose token it is when the answer has no id_token', async () => {
+    const polar = shop(says('granted'))
+    const google = shop(new Response(JSON.stringify({ sub: 'sub-5' }), { status: 200 }))
+    const answer = accountDrive('ignored', { id_token: undefined })
+
+    expect(
+      await verdict(ENFORCING, 'refresh_token', answer, licensed(), polar.send, google.send),
+    ).toBe('pass')
+    expect(google.asked[0]?.url).toBe('https://openidconnect.googleapis.com/v1/userinfo')
+    expect(polar.asked[0]?.body['conditions']).toEqual({ google_sub: 'sub-5' })
+  })
+
+  it('refuses when neither the answer nor Google names the account', async () => {
+    const answer = accountDrive('ignored', { id_token: undefined })
+    const google = shop(new Error('unreachable'))
+
+    expect(
+      await verdict(
+        ENFORCING,
+        'refresh_token',
+        answer,
+        licensed(),
+        shop(says('granted')).send,
+        google.send,
+      ),
+    ).toBe('refuse')
+  })
+
+  it('withholds the access token from a sign-in with no license, and keeps the rest', async () => {
+    const code = new URLSearchParams({ grant_type: 'authorization_code' })
+    const answer = accountDrive()
+    expect(
+      await verdict(ENFORCING, 'authorization_code', answer, code, shop(says('granted')).send),
+    ).toBe('withhold')
+    const kept = withoutAccess(answer)
+    expect(kept).not.toHaveProperty('access_token')
+    expect(kept).not.toHaveProperty('expires_in')
+    expect(kept['refresh_token']).toBe('refresh-1')
+    expect(kept['id_token']).toBe(answer.id_token)
+  })
+
+  it('hands Drive back when the shop cannot be asked', async () => {
+    expect(
+      await verdict(
+        ENFORCING,
+        'refresh_token',
+        accountDrive(),
+        licensed(),
+        shop(new Error('x')).send,
+      ),
+    ).toBe('pass')
+  })
+})
+
+describe('switches', () => {
+  it('refuses nothing while not enforcing, and logs what it would have done', async () => {
     const log = vi.spyOn(console, 'log').mockImplementation(() => undefined)
-    expect(await mayHandBack(ENV, bare, shop(says('granted')).send)).toBe(true)
-    expect(await mayHandBack(ENV, licensed(), shop(says('revoked')).send)).toBe(true)
+    expect(
+      await verdict(ENV, 'refresh_token', accountDrive(), bare(), shop(says('granted')).send),
+    ).toBe('pass')
+    const code = new URLSearchParams({ grant_type: 'authorization_code' })
+    expect(
+      await verdict(ENV, 'authorization_code', legacyDrive(), code, shop(says('granted')).send),
+    ).toBe('pass')
     expect(log).toHaveBeenCalledTimes(2)
     log.mockRestore()
   })
 
   it('refuses nothing with no shop configured', async () => {
     const polar = shop(says('revoked'))
-    expect(await mayHandBack({ ENFORCE_LICENSE: 'true' }, licensed(), polar.send)).toBe(true)
+    expect(
+      await verdict(
+        { ENFORCE_LICENSE: 'true' },
+        'refresh_token',
+        accountDrive(),
+        bare(),
+        polar.send,
+      ),
+    ).toBe('pass')
+    expect(polar.asked).toHaveLength(0)
+  })
+
+  it('never checks a grant that is not Drive', async () => {
+    const polar = shop(says('revoked'))
+    const who = { access_token: 't', scope: 'openid email', id_token: idToken('s') }
+    expect(await verdict(ENFORCING, 'refresh_token', who, bare(), polar.send)).toBe('pass')
     expect(polar.asked).toHaveLength(0)
   })
 })

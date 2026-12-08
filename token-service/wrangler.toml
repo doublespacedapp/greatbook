@@ -2,6 +2,11 @@ name = "greatbook-token-service"
 main = "worker.js"
 compatibility_date = "2026-09-01"
 
+# Served at an address of the app's own. The workers.dev address stays on, because every
+# install from before the move still calls it.
+workers_dev = true
+routes = [{ pattern = "tokens.doublespaced.app", custom_domain = true }]
+
 # The two client ids are public, as they are in src/premium/config.ts. The two secrets
 # are not: see readme.md for how they are put in.
 [vars]

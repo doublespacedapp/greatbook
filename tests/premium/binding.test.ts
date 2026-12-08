@@ -5,13 +5,11 @@ import { NOT_BOUND, accountBinding, bindingSatisfied, isBound } from '@/premium/
 const WHO = { sub: 'google-sub-1', email: 'teacher@example.org' }
 
 describe('how tightly a key is tied to an account', () => {
-  // What the app ships as. Binding a key to an account does not stop it being shared --
-  // the shop registers a condition per activation, so a second person simply makes a
-  // second activation on their own account -- and the activation limit does that job
-  // whether a key is bound or not. So the app asks for no account and no second Google
-  // consent screen. See binding.ts for the argument in full.
-  it('does not tie a key to an account today', () => {
-    expect(accountBinding()).toBe('preferred')
+  // What the app ships as. The account is part of the one Google sign-in, and the token
+  // service hands back access to Drive only for the account an activation was made for.
+  // See binding.ts.
+  it('ties every key to the account it is redeemed with', () => {
+    expect(accountBinding()).toBe('required')
   })
 
   it('is satisfied by an account, whichever way it is set', () => {

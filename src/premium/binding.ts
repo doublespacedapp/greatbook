@@ -9,28 +9,26 @@ export { NOT_BOUND }
 
 // How tightly a key is tied to one Google account, in one place.
 //
-// 'preferred', which is to say not tied at all. It was 'required' first, on the argument
-// that binding a key to an account is what stops one being passed round a staff room.
-// That argument was wrong, and it is worth writing down why so it is not made again.
+// 'required'. A key is activated against the Google account the teacher signs in with, and
+// the token service hands back access to Drive only for that account: it reads the
+// account from Google's own answer and sends it to the shop as the activation's condition,
+// which the shop refuses for any other account. So a key and an activation copied off one
+// computer do not reach Drive from another Google account.
 //
-// The shop registers a condition per activation, not per key. So a teacher who is handed
-// somebody else's key activates it against their own account, which the shop accepts and
-// counts as one more activation. Nothing is refused, and the account the key was first
-// bound to never enters into it. What actually limits a shared key is the activation
-// limit, which does the whole of that job whether a key is bound or not.
+// It was 'preferred' for a while, when tying a key to an account cost a second Google
+// sign-in on top of Drive's and bought nothing the activation limit did not already do.
+// Both changed together: the account and Drive are one sign-in now (GOOGLE_SCOPE), and the
+// account is what the token service checks.
 //
-// So binding bought a label -- the panel could say which account a key belonged to -- and
-// charged a second Google consent screen for it, on top of the one Drive already asks
-// for, since 'openid email' and drive.file are separate grants. A teacher buying the
-// premium version signed in twice to be told something about themselves they already knew.
+// A teacher handed somebody else's key can still activate it for their own account; that
+// is one more activation, and the activation limit is what bounds it.
 //
-// Unbound, a key is checked with the shop exactly as before and is simply not registered
-// against an account. The word here is the whole of the difference, and 'required' is one
-// edit away if a reason to tie a key to a person ever appears.
+// Licenses activated while this was 'preferred' carry the NOT_BOUND sentinel. The shop
+// does not compare an activation made without a condition, so those keep working.
 export type BindingStrictness = 'required' | 'preferred'
 
 export function accountBinding(): BindingStrictness {
-  return 'preferred'
+  return 'required'
 }
 
 export function isBound(account: GoogleAccount): boolean {

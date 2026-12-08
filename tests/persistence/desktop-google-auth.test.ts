@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 
-import { createDesktopGoogleAuth } from '@/persistence'
+import { type LicenseProof, type SignedInAccount, createDesktopGoogleAuth } from '@/persistence'
+import { GOOGLE_SCOPE } from '@/premium/config'
 
 // Signing in to Google from the desktop app.
 //
@@ -20,10 +21,13 @@ function fakeGoogle(
     answers?: readonly Record<string, unknown>[]
     callbackQuery?: (address: string) => string
     refreshToken?: string
+    account?: SignedInAccount
+    license?: () => LicenseProof | undefined
   } = {},
 ) {
   const asked: Asked[] = []
   const held = { value: options.refreshToken }
+  const kept: { account: SignedInAccount | undefined } = { account: options.account }
   const answers = [...(options.answers ?? [])]
 
   const auth = createDesktopGoogleAuth({
@@ -53,9 +57,21 @@ function fakeGoogle(
         return Promise.resolve()
       },
     },
+    account: {
+      read: () => Promise.resolve(kept.account),
+      write: (account) => {
+        kept.account = account
+        return Promise.resolve()
+      },
+      clear: () => {
+        kept.account = undefined
+        return Promise.resolve()
+      },
+    },
+    ...(options.license === undefined ? {} : { license: options.license }),
   })
 
-  return { auth, asked, held }
+  return { auth, asked, held, kept }
 }
 
 const aToken = (over: Record<string, unknown> = {}) => ({
@@ -283,5 +299,111 @@ describe('signing in to Google from the desktop app', () => {
     await auth.signOut()
 
     expect(held.value).toBeUndefined()
+  })
+})
+
+// An id_token naming an account, in the shape Google sends: three base64url parts.
+const idToken = (sub: string, email = 'teacher@school.org') =>
+  `header.${btoa(JSON.stringify({ sub, email })).replace(/=+$/, '')}.signature`
+
+// The token service's answer to a sign-in for a teacher whose key the shop has not
+// accepted: the sign-in and the account, without access to Drive.
+const withheld = (sub = 'sub-1') => ({
+  refresh_token: 'refresh-1',
+  id_token: idToken(sub),
+  scope: GOOGLE_SCOPE,
+})
+
+describe('the one sign-in, for Drive and the account together', () => {
+  beforeEach(() => {
+    localStorage.clear()
+  })
+
+  it('asks Google for Drive and the account in one grant', async () => {
+    const { auth, asked } = fakeGoogle({ answers: [withheld()] })
+
+    await auth.account()
+
+    const sentTo = asked.find((one) => one.address !== 'exchange')?.address ?? ''
+    expect(new URLSearchParams(sentTo.split('?')[1]).get('scope')).toBe(GOOGLE_SCOPE)
+  })
+
+  // Redeeming a key: the teacher signs in before the shop has heard of them, so the token
+  // service hands back no access to Drive. The account comes from Google's id_token, and
+  // the sign-in is kept for Drive to use once the key is accepted.
+  it('names the account and keeps the sign-in when Drive is held back', async () => {
+    const { auth, held, kept } = fakeGoogle({ answers: [withheld('sub-7')] })
+
+    const account = await auth.account()
+
+    expect(account._unsafeUnwrap()).toEqual({ sub: 'sub-7', email: 'teacher@school.org' })
+    expect(held.value).toBe('refresh-1')
+    expect(kept.account?.sub).toBe('sub-7')
+  })
+
+  it('answers from what it kept, without asking Google again', async () => {
+    const who = { sub: 'sub-1', email: 'teacher@school.org' }
+    const { auth, asked } = fakeGoogle({ refreshToken: 'refresh-1', account: who })
+
+    expect((await auth.account())._unsafeUnwrap()).toEqual(who)
+    expect(asked).toEqual([])
+  })
+
+  // A sign-in from before the account was asked for: Drive alone, with no account kept.
+  // Replaced by the one sign-in rather than answered with nobody.
+  it('signs in again when it holds a sign-in but no account', async () => {
+    const { auth, kept } = fakeGoogle({
+      refreshToken: 'old-drive-only',
+      answers: [withheld('sub-2')],
+    })
+
+    expect((await auth.account())._unsafeUnwrap().sub).toBe('sub-2')
+    expect(kept.account?.sub).toBe('sub-2')
+  })
+
+  it('says the sign-in did not happen when Google named no account', async () => {
+    const { auth } = fakeGoogle({ answers: [{ error: 'invalid_grant' }] })
+
+    expect((await auth.account()).isErr()).toBe(true)
+  })
+
+  // Drive asked for with a key the shop does not accept. Said as the key, not as a
+  // sign-in, and the sign-in is kept: signing in again would not fix the key.
+  it('says the key was not accepted, and does not sign in again for it', async () => {
+    const { auth, held, asked } = fakeGoogle({
+      answers: [withheld(), { error: 'license_not_accepted' }],
+    })
+
+    const first = await auth.requestToken()
+    expect(first._unsafeUnwrapErr().message).toContain('key was not accepted')
+    expect(held.value).toBe('refresh-1')
+
+    const signIns = asked.filter((one) => one.address !== 'exchange').length
+    const second = await auth.requestToken()
+    expect(second._unsafeUnwrapErr().message).toContain('key was not accepted')
+    expect(asked.filter((one) => one.address !== 'exchange')).toHaveLength(signIns)
+  })
+
+  it('sends the license with the sign-in, so Drive can come with it', async () => {
+    const { auth, asked } = fakeGoogle({
+      answers: [aToken({ refresh_token: 'refresh-1', id_token: idToken('sub-1') })],
+      license: () => ({ key: 'KEY-1', activationId: 'act-1', googleSub: 'sub-1' }),
+    })
+
+    await auth.requestToken()
+
+    const exchanged = asked.find((one) => one.address === 'exchange')?.body
+    expect(exchanged?.get('grant_type')).toBe('authorization_code')
+    expect(exchanged?.get('license_key')).toBe('KEY-1')
+    expect(exchanged?.get('activation_id')).toBe('act-1')
+  })
+
+  it('forgets the account along with the sign-in', async () => {
+    const who = { sub: 'sub-1', email: 'teacher@school.org' }
+    const { auth, kept } = fakeGoogle({ refreshToken: 'refresh-1', account: who })
+
+    await auth.signOut()
+
+    expect(kept.account).toBeUndefined()
   })
 })

@@ -24,6 +24,18 @@ export function googleClientId(): string {
 // Any broader Drive scope changes both of those, so this list stays at one.
 export const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file'
 
+// What the app asks Google for: Drive, and which account it is, in one sign-in.
+//
+// One grant rather than two, so a teacher signs in once. And the account is what makes the
+// license check in token-service/ hold: Google's answer to this grant names the account in
+// an id_token that reaches the worker straight from Google, so a key activated for one
+// account cannot be used to reach Drive for another. openid and email are non-sensitive,
+// like drive.file, so the sign-in stays an ordinary one.
+//
+// Installs from before this held a grant for drive.file alone, in the same place. Those
+// keep refreshing: see token-service/license.js.
+export const GOOGLE_SCOPE = `openid email ${DRIVE_SCOPE}`
+
 // Marks the files this app made, so the same gradebook can be found again on another
 // computer. Set when the file is created and kept in Drive's own metadata rather than in
 // the name, because a teacher may rename their gradebook and should not lose it by doing
@@ -58,7 +70,7 @@ export function driveConfigured(): boolean {
 // token-service/readme.md. Empty means Google Drive is not offered in a browser, because
 // a browser cannot hold a refresh token without it. Filled in by hand after deploying.
 export function tokenServiceUrl(): string {
-  return 'https://greatbook-token-service.playniteachievements-workshop-worker.workers.dev'
+  return 'https://tokens.doublespaced.app'
 }
 
 // Whether a browser can be offered Drive at all, which needs both the client id and
