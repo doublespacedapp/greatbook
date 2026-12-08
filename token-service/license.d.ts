@@ -16,6 +16,7 @@ export const LICENSE_NOT_ACCEPTED: 'license_not_accepted'
 export function readJson(text: string): unknown
 export function grantKind(answer: unknown): GrantKind
 export function accountIn(answer: unknown): string | undefined
+export function accountOf(answer: unknown, askGoogle: Send): Promise<string | undefined>
 export function licenseStanding(
   env: LicenseEnv,
   sent: URLSearchParams,
@@ -28,5 +29,6 @@ export function verdict(
   answer: Record<string, unknown>,
   sent: URLSearchParams,
   send: Send,
+  askGoogle?: Send,
 ): Promise<Verdict>
 export function withoutAccess(answer: Record<string, unknown>): Record<string, unknown>
