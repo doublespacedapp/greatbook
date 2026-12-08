@@ -194,7 +194,8 @@ describe('a teacher whose gradebook is in Drive', () => {
     await user.click(screen.getByRole('button', { name: ALREADY }))
 
     expect(screen.queryByRole('link', { name: 'Get the premium version' })).not.toBeInTheDocument()
-    expect(screen.getByLabelText('Key')).toBeVisible()
+    // Redeeming starts with the one Google sign-in, and the key field follows it.
+    expect(screen.getByRole('button', { name: 'Sign in with Google' })).toBeVisible()
   })
 
   it('offers Drive, and no key, once this computer has a license', async () => {
