@@ -7,13 +7,13 @@
 // and hands Google's answer back unchanged. No storage, no sessions, no accounts. See
 // readme.md for how it is deployed.
 //
-// It also asks the shop whether a license is still good before handing back a refreshed
-// token that reaches Google Drive, because Drive is the paid part of the app and a
+// It also asks the shop whether a license is still good before handing back access to
+// Google Drive, because Drive is the paid part of the app and a
 // check that ran only inside the app could be edited out of it. Asked of the shop's
 // public endpoint, the same one the app uses, so the worker holds no shop credential.
 // The check itself is in license.js.
 
-import { LICENSE_NOT_ACCEPTED, mayHandBack, reachesDrive, readJson } from './license.js'
+import { LICENSE_NOT_ACCEPTED, readJson, verdict, withoutAccess } from './license.js'
 
 const GOOGLE_TOKEN_URL = 'https://oauth2.googleapis.com/token'
 
@@ -83,16 +83,11 @@ export default {
     })
     const text = await answer.text()
 
-    // Only a refresh is checked. A first sign-in is not, because a teacher signs in before
-    // they can activate a key, and a sign-in asks them to click through Google each time.
-    if (
-      grant === 'refresh_token' &&
-      answer.ok &&
-      reachesDrive(readJson(text)) &&
-      !(await mayHandBack(env, sent, fetch))
-    ) {
-      return json(403, { error: LICENSE_NOT_ACCEPTED }, cors)
-    }
+    // What Google granted decides what is checked: see license.js.
+    const parsed = answer.ok ? readJson(text) : undefined
+    const decided = parsed === undefined ? 'pass' : await verdict(env, grant, parsed, sent, fetch)
+    if (decided === 'refuse') return json(403, { error: LICENSE_NOT_ACCEPTED }, cors)
+    if (decided === 'withhold') return json(200, withoutAccess(parsed), cors)
 
     return new Response(text, {
       status: answer.status,
