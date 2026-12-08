@@ -13,7 +13,7 @@ import { chromium } from 'playwright'
 
 const url = process.argv[2] ?? 'http://127.0.0.1:5173/'
 const shots = process.argv[3] ?? 'token-service-live'
-const WORKER = 'https://greatbook-token-service.playniteachievements-workshop-worker.workers.dev'
+const WORKER = 'https://tokens.doublespaced.app'
 const WEB_CLIENT = '396124150628-b69gu0donpjmbrakvcq7cdcj5r17nr2b.apps.googleusercontent.com'
 
 const browser = await chromium.launch()
