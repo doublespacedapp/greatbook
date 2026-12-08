@@ -66,6 +66,26 @@ export function accountIn(answer) {
   }
 }
 
+const USERINFO = 'https://openidconnect.googleapis.com/v1/userinfo'
+
+// The account an answer was granted for: from its id_token, or, for an answer that came
+// without one, from Google itself, asked with the access token it carries. Either way the
+// answer is Google's, never the app's.
+export async function accountOf(answer, askGoogle) {
+  const named = accountIn(answer)
+  if (named !== undefined || typeof answer?.access_token !== 'string') return named
+  try {
+    const reply = await askGoogle(USERINFO, {
+      headers: { Authorization: `Bearer ${answer.access_token}` },
+    })
+    if (!reply.ok) return undefined
+    const sub = readJson(await reply.text())?.sub
+    return typeof sub === 'string' && sub !== '' ? sub : undefined
+  } catch {
+    return undefined
+  }
+}
+
 // What the shop says about the license sent with a request: 'granted', 'refused',
 // 'missing' (none sent), or 'unknown' (the shop could not be asked, or answered in a way
 // this does not recognize). Only a refusal the shop actually made counts against a
@@ -118,7 +138,7 @@ export async function licenseStanding(env, sent, send, account) {
 //
 // With ENFORCE_LICENSE anything but "true" every answer passes and what would have been
 // done is logged. With no shop configured there is nothing to ask, and everything passes.
-export async function verdict(env, grant, answer, sent, send) {
+export async function verdict(env, grant, answer, sent, send, askGoogle = send) {
   if (env.POLAR_ORG_ID === undefined || env.POLAR_ORG_ID === '') return 'pass'
   const kind = grantKind(answer)
   if (kind === 'other') return 'pass'
@@ -132,7 +152,7 @@ export async function verdict(env, grant, answer, sent, send) {
       wanted = standing === 'refused' ? 'refuse' : 'pass'
     }
   } else {
-    const account = accountIn(answer)
+    const account = await accountOf(answer, askGoogle)
     const standing =
       account === undefined ? 'refused' : await licenseStanding(env, sent, send, account)
     const good = standing === 'granted' || standing === 'unknown'
