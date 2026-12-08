@@ -51,7 +51,9 @@ const bare = () => new URLSearchParams({ grant_type: 'refresh_token', refresh_to
 function shop(answer: Response | Error) {
   const asked: { url: string; body: Record<string, unknown> }[] = []
   const send: Send = (url, init) => {
-    asked.push({ url, body: JSON.parse(init.body as string) as Record<string, unknown> })
+    const body =
+      typeof init.body === 'string' ? (JSON.parse(init.body) as Record<string, unknown>) : {}
+    asked.push({ url, body })
     return answer instanceof Error ? Promise.reject(answer) : Promise.resolve(answer)
   }
   return { asked, send }
@@ -172,6 +174,36 @@ describe('the one sign-in, with the account', () => {
     const answer = accountDrive('sub-1', { id_token: undefined })
     expect(
       await verdict(ENFORCING, 'refresh_token', answer, licensed(), shop(says('granted')).send),
+    ).toBe('refuse')
+  })
+
+  // A refresh may come back without an id_token. The account is then asked of Google with
+  // the access token it carries, and is still never taken from the app.
+  it('asks Google whose token it is when the answer has no id_token', async () => {
+    const polar = shop(says('granted'))
+    const google = shop(new Response(JSON.stringify({ sub: 'sub-5' }), { status: 200 }))
+    const answer = accountDrive('ignored', { id_token: undefined })
+
+    expect(
+      await verdict(ENFORCING, 'refresh_token', answer, licensed(), polar.send, google.send),
+    ).toBe('pass')
+    expect(google.asked[0]?.url).toBe('https://openidconnect.googleapis.com/v1/userinfo')
+    expect(polar.asked[0]?.body['conditions']).toEqual({ google_sub: 'sub-5' })
+  })
+
+  it('refuses when neither the answer nor Google names the account', async () => {
+    const answer = accountDrive('ignored', { id_token: undefined })
+    const google = shop(new Error('unreachable'))
+
+    expect(
+      await verdict(
+        ENFORCING,
+        'refresh_token',
+        answer,
+        licensed(),
+        shop(says('granted')).send,
+        google.send,
+      ),
     ).toBe('refuse')
   })
 
