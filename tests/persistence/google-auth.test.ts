@@ -7,6 +7,7 @@ import {
   finishBrowserSignIn,
   takeFinishedSignIn,
 } from '@/persistence'
+import { GOOGLE_SCOPE } from '@/premium/config'
 
 // Signing in to Google from a browser.
 //
@@ -457,5 +458,53 @@ describe('the token service when it never answers', () => {
       Promise.resolve(new Response(JSON.stringify(aToken())))) as typeof globalThis.fetch
     const send = exchangeThrough(answers, SERVICE, 20)
     await expect(send(new URLSearchParams())).resolves.toEqual(aToken())
+  })
+})
+
+describe('the one sign-in, from a browser', () => {
+  beforeEach(() => {
+    localStorage.clear()
+    sessionStorage.clear()
+  })
+
+  const idToken = (sub: string) =>
+    `header.${btoa(JSON.stringify({ sub, email: 'teacher@school.org' })).replace(/=+$/, '')}.sig`
+
+  // The sign-in comes back to the page with the account in Google's id_token, and with no
+  // access to Drive when the token service held it back. Both the sign-in and the account
+  // are kept, so the panel that started it reads the account back without asking again.
+  it('keeps the account Google named beside the sign-in', async () => {
+    const { state } = await started()
+
+    const back = comingBack(`?code=the-code&state=${state}`, [
+      { refresh_token: 'refresh-1', id_token: idToken('sub-3') },
+    ])
+    ;(await back.finished)._unsafeUnwrap()
+
+    expect(localStorage.getItem(REFRESH_KEY)).toBe('refresh-1')
+    expect(JSON.parse(localStorage.getItem(`${REFRESH_KEY} account`) ?? '{}')).toEqual({
+      sub: 'sub-3',
+      email: 'teacher@school.org',
+    })
+
+    const page = browser()
+    expect((await page.auth.account())._unsafeUnwrap().sub).toBe('sub-3')
+    expect(page.went).toEqual([])
+  })
+
+  // Installs from before held Drive alone in the same place. The one sign-in reads it, so
+  // a teacher who already turned Drive on is not asked to sign in again by updating.
+  it('keeps the sign-in from before the account was asked for in the same place', async () => {
+    localStorage.setItem(REFRESH_KEY, 'old-drive-only')
+    const page = browser({ answers: [aToken()] })
+
+    expect((await page.auth.silentToken()).isOk()).toBe(true)
+    expect(page.service.asked[0]?.get('refresh_token')).toBe('old-drive-only')
+  })
+
+  it('asks Google for Drive and the account in one grant', async () => {
+    const { opened } = await started()
+
+    expect(opened.get('scope')).toBe(GOOGLE_SCOPE)
   })
 })
